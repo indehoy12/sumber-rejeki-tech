@@ -1,0 +1,233 @@
+@import '../public/brand/loading.css';
+* {
+  scrollbar-color: transparent transparent;
+  scrollbar-width: thin;
+}
+*::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+  background: transparent;
+}
+body #root {
+  font-family: 'Inter Variable', system-ui, sans-serif;
+}
+body #root .font-display {
+  font-family: 'Inter Variable', sans-serif;
+}
+body #root .font-hand {
+  font-family: Caveat, cursive;
+}
+body #root .font-serif {
+  font-family: Fraunces, Georgia, serif;
+}
+body #root .sticky.top-0 {
+  top: 3.125rem;
+}
+#demoDock,
+#demoInfo {
+  font:
+    520 0.8125rem/1.5 'Inter Variable',
+    system-ui;
+  color: #141b23;
+}
+#demoDock {
+  position: sticky;
+  top: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  z-index: 59;
+  height: 3.125rem;
+  background: white;
+  box-shadow: 0 1px 0 #dde6f1;
+  padding: 0 clamp(0.625rem, 3vw, 2.8125rem);
+}
+#demoDock strong {
+  margin-right: auto;
+  border-left: 1px solid #dde4ec;
+  padding-left: 1rem;
+}
+#demoDock b {
+  padding: 3px 0.375rem;
+  background: #f2f2f1;
+  color: #47515b;
+  border-radius: 0.375rem;
+  font: 600 0.625rem 'Inter Variable';
+  margin-left: 0.3125rem;
+}
+#demoDock button,
+#demoDock a,
+#demoInfo button {
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+  color: #172e59;
+  text-decoration: none;
+  border: none;
+  border-radius: 0.3125rem;
+  background: none;
+  padding: 0.375rem 0.5625rem;
+}
+#demoDock :is(a, button):hover,
+#demoInfo button:hover {
+  background: #eef5ff;
+}
+#demoDock .go,
+#demoInfo .go {
+  background: #131a23;
+  color: white;
+  padding: 0.5rem 0.875rem;
+}
+#demoDock .go:hover,
+#demoInfo .go:hover {
+  background: #283748;
+}
+#demoInfo {
+  background: white;
+  padding: 1.5625rem;
+  border: 0;
+  box-shadow: 0 1.25rem 5.625rem #08244920;
+  margin: auto;
+  border-radius: 0.5rem;
+  max-width: min(26.25rem, 92vw);
+}
+#demoInfo::backdrop {
+  background: #081e42a0;
+}
+#demoInfo h2 {
+  font-size: 1.3125rem;
+  font-weight: 800;
+  margin: 0 0 0.75rem;
+}
+#demoInfo p {
+  line-height: 1.7;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  margin-bottom: 1.125rem;
+}
+#demoInfo form > div {
+  display: flex;
+  gap: 0.625rem;
+  justify-content: flex-end;
+}
+@media (max-width: 720px) {
+  #demoDock {
+    gap: 3px;
+    font-size: 0.75rem;
+    justify-content: space-between;
+    padding: 0 0.375rem;
+  }
+  #demoDock a,
+  #demoDock button,
+  #demoDock .go {
+    padding: 0.4375rem 0.3125rem;
+  }
+  #demoDock strong {
+    display: none;
+  }
+}
+@media print {
+  #demoDock {
+    display: none !important;
+  }
+  body #root .sticky.top-0 {
+    top: 0;
+  }
+}
+body[data-id] {
+  background: #f6f7f7;
+}
+body[data-id] #root :is(h1, h2, h3) {
+  letter-spacing: -0.035em;
+  font-weight: 590;
+  font-family: 'Inter Variable', system-ui, sans-serif;
+  line-height: 1.2;
+}
+body[data-id] #root h1 {
+  letter-spacing: -0.048em;
+}
+body[data-id]
+  #root
+  :is(.card, .rounded-xl, .rounded-2xl, .rounded-3xl, .lift, .stub, .inp, .btn, .side a, .btn-p, .badge) {
+  border-radius: 0.375rem;
+  box-shadow: none;
+}
+body[data-id] #root :is(.btn, .btn-p, .side a) {
+  font-weight: 530;
+}
+body[data-id] #root :is(.floaty, .blob, .blob-a, .blob-b, .lift, .card, .stagger > *) {
+  animation: none;
+  transform: none;
+}
+body[data-id] #root :is(.blob, .blob-a, .blob-b) {
+  display: none;
+}
+body[data-id] #root .hero-grad {
+  background:
+    linear-gradient(90deg, #06090fa8, #0e0e1445),
+    var(--ticket-photo) center/cover;
+}
+body[data-id] #root .stub {
+  outline: 1px solid #d6dadd;
+}
+body[data-id] #root .hero-grad p {
+  color: #fff;
+}
+body[data-id] #root :is(.bg-nv, .bg-pr, .btn-p) {
+  background-color: #141c29;
+}
+body[data-id] #root :is(.text-nv, .text-pr) {
+  color: #151d2d;
+}
+body[data-id] #root .stagger .ring {
+  box-shadow: none;
+  animation: none;
+  background: #151d2d;
+  color: white;
+  border: 1px solid #151d2d;
+}
+body[data-id='event-registration'] .top :is(.badge, .btn:not(.menu)),
+body[data-id='event-registration'] .banner {
+  display: none;
+}
+body[data-id='event-registration'] .top {
+  top: 3.125rem;
+}
+@media (min-width: 1024px) {
+  body[data-id='event-registration'] .top {
+    display: none;
+  }
+  body[data-id='event-registration'] .side {
+    top: 3.125rem;
+    height: calc(100dvh - 3.125rem);
+  }
+}
+@media (max-width: 1023px) {
+  body[data-id='event-registration'] .side {
+    top: 3.125rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+html {
+  font-size: max(100%, min(1.055vw, 2.25vh));
+}
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes demoFade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+  #root > :first-child {
+    animation: demoFade 0.35s ease-out;
+  }
+}

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<defs>
+<linearGradient id="s" x2=".31" y2="1"><stop stop-color="#0679e8"/><stop offset="1" stop-color="#80f2ff"/></linearGradient>
+<path id="a" d="M103 168 256 104 409 168V230L256 296 103 230Z" stroke-linejoin="round" stroke-width="11"/>
+<g id="b" fill="#102e77" stroke="#102e77" stroke-width="4" stroke-linejoin="round"><path d="M103 168 256 232V296L103 230Z" fill-opacity=".05" stroke-opacity=".05"/><path d="M409 168 256 232V296L409 230Z" fill-opacity=".34" stroke-opacity=".19"/><path d="M103 168 256 104 409 168 256 232Z" fill="white" fill-opacity=".32" stroke="#fff" stroke-opacity=".5"/></g>
+</defs>
+<path fill="url(#s)" d="M0 0H512V512H0Z"/>
+<g transform="translate(0 128)"><use href="#a" fill="#fd612e" stroke="#fff7dc"/><use href="#b"/></g>
+<g transform="translate(0 62)"><use href="#a" fill="#ffb600" stroke="#fff7dc"/><use href="#b"/></g>
+<g transform="translate(-18 -12)"><use href="#a" fill="#0ad6ba" stroke="#fff7dc"/><use href="#b"/></g>
+<path fill="white" d="M356 63Q360 105 392 109Q360 113 356 155Q351 113 321 109Q351 105 356 63"/>
+</svg>

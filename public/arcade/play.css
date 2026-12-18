@@ -1,0 +1,578 @@
+#bar .brand {
+  pointer-events: auto;
+  cursor: pointer;
+  text-decoration: none;
+}
+#bar .brand:before {
+  content: '‹';
+  font-size: 22px;
+  color: #133662;
+  font-weight: 900;
+}
+#tryMode {
+  margin: auto;
+  background: #fff;
+  border: 0;
+  border-radius: 24px;
+  box-shadow: 0 24px 65px #13254642;
+  width: min(92vw, 430px);
+  max-height: 91dvh;
+  overflow-y: auto;
+  padding: 22px;
+  text-align: left;
+  color: #142e50;
+  position: fixed;
+  inset: 0;
+  font:
+    600 15px/1.48 Nunito,
+    system-ui;
+}
+#tryMode::backdrop {
+  background: #10244598;
+}
+#tryMode header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 22px;
+}
+#tryMode header button {
+  font-size: 25px;
+  padding: 2px 11px;
+  color: #28486a;
+  background: #eff5fe;
+  border-radius: 50%;
+}
+#tryMode p {
+  font-size: 14px;
+  color: #415b78;
+  margin: 13px 0;
+}
+#tryMode label {
+  font-weight: 800;
+}
+#tryMode :is(select, input) {
+  display: block;
+  width: 100%;
+  background: #f6f9fc;
+  color: #143769;
+  padding: 11px 12px;
+  border: 1px solid #cad8e8;
+  font: inherit;
+  border-radius: 12px;
+  margin: 5px 0 14px;
+}
+#tryMode .startDemo,
+#stageControls button,
+.mock button {
+  background: #082f66;
+  color: white;
+  padding: 11px 18px;
+  border-radius: 12px;
+  display: block;
+  margin: 0 auto;
+  width: 100%;
+  font-weight: 800;
+}
+#tryMode a {
+  display: block;
+  text-align: center;
+  padding: 14px 0 0;
+  color: #164677;
+}
+#stageControls {
+  position: fixed;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  max-width: 95%;
+  white-space: nowrap;
+}
+#stageControls button {
+  box-shadow: 0 0 0 3px white;
+}
+.mock button {
+  font-size: 14px;
+  margin-top: 9px;
+}
+.mock button:disabled {
+  background: #127265;
+}
+
+@media (max-width: 480px) {
+  #bar .brand {
+    padding: 5px 7px;
+    gap: 3px;
+  }
+  #bar .brand svg,
+  #bar .brand img,
+  #bar .brand .sprite {
+    display: none;
+  }
+}
+
+.mock {
+  display: flex !important;
+  gap: 10px;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  color: #153364;
+}
+.mock > div:last-child {
+  width: min(235px, 100%);
+}
+.mock .mockCode svg {
+  display: block;
+  width: 106px !important;
+  height: 106px !important;
+}
+.mock small,
+.mock code {
+  display: block;
+  font-size: 13px !important;
+  line-height: 1.4;
+}
+.mock button {
+  padding: 9px 12px;
+  font-size: 13px;
+}
+@font-face {
+  font-family: InterSRT;
+  src: url('/arcade/inter.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+body:has(.lobby) {
+  background: #fff !important;
+  overflow: auto;
+  color: #131a23;
+  font-family: InterSRT, sans-serif;
+}
+body:has(.lobby) :is(#scene, #stars) {
+  display: none !important;
+}
+body:has(.lobby) #app {
+  width: 100%;
+  display: grid;
+  padding: 36px 0;
+  min-height: calc(100dvh - 72px);
+  height: auto;
+  overflow: visible;
+  place-items: center;
+}
+body:has(.lobby) #bar {
+  width: 91%;
+  height: 72px;
+  border-bottom: 1px solid #d9dbdf;
+  position: relative;
+  top: 0;
+  left: 0;
+  transform: none;
+}
+body:has(.lobby) #bar .brand,
+body:has(.lobby) #bar .btn,
+#app .lobby #languageButton,
+#app .lobby .btn,
+#app .lobby .waiting {
+  background: #fff !important;
+  color: #171f2a !important;
+  box-shadow: none !important;
+  border: 1px solid #ccd1d5 !important;
+  border-radius: 5px !important;
+  min-height: 0;
+  letter-spacing: 0 !important;
+  text-shadow: none !important;
+  font:
+    530 14px/1.4 InterSRT,
+    sans-serif !important;
+  animation: none !important;
+  transform: none !important;
+  text-decoration: none;
+  filter: none !important;
+}
+body:has(.lobby) #bar .brand {
+  padding: 0 !important;
+  border: 0 !important;
+}
+
+body:has(.lobby) #bar nav {
+  gap: 7px;
+  display: flex;
+}
+body:has(.lobby) #bar .btn,
+#app .lobby #languageButton {
+  height: 37px;
+  width: 37px;
+  min-width: 0;
+  position: static;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 7px;
+}
+body:has(.lobby) #bar .btn:before,
+body:has(.lobby) #bar .btn:after,
+#app .lobby .btn:after,
+#app .lobby .btn:before {
+  display: none !important;
+}
+body:has(.lobby) #bar .btn[aria-pressed='true'] {
+  background: #e6e9ec !important;
+}
+#app .lobby #languageButton {
+  position: absolute;
+  right: 0;
+  bottom: -55px;
+  border: none !important;
+  font-size: 13px !important;
+}
+#app .menu.lobby {
+  margin: auto;
+  width: 91%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  transform: none;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr;
+  align-items: center;
+  gap: 6%;
+  position: relative;
+  user-select: auto;
+}
+#app .lobby .console {
+  display: block;
+  text-align: left;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  animation: none;
+  transform: none;
+  min-width: 0;
+  max-height: none;
+}
+#app .lobby .captionGame {
+  font:
+    500 12px/1.5 InterSRT,
+    sans-serif;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #525861;
+  margin-bottom: 17px;
+}
+#app .lobby .lobbyTitle {
+  display: block;
+  position: static;
+  transform: none;
+  animation: none;
+  max-width: 100%;
+  width: auto;
+  height: auto;
+  color: #131a23;
+  font:
+    560 clamp(36px, 4.6vw, 80px)/1.04 InterSRT,
+    sans-serif;
+  letter-spacing: -0.062em;
+  text-align: left;
+  margin: 0;
+  padding: 0;
+  filter: none;
+  text-shadow: none;
+  -webkit-text-stroke: 0;
+  text-transform: none;
+}
+#app .lobby .lobbyDesc {
+  margin: 18px 0 28px;
+  max-width: 460px;
+  font:
+    410 clamp(16px, 1.3vw, 22px)/1.6 InterSRT,
+    sans-serif;
+  letter-spacing: -0.015em;
+  color: #515963;
+}
+#app .lobby .boardShot {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 0 0 1px #12213814;
+}
+#app .lobby .menuBtns,
+#app .lobby .inline {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  height: auto;
+  max-width: none;
+  gap: 10px;
+  min-width: 0;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+}
+#app .lobby .inline {
+  width: auto;
+  flex: 0 1 auto;
+}
+#app .lobby .menuBtns .btn,
+#app .lobby .waiting {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: auto;
+  height: 49px;
+  min-width: 0;
+  padding: 11px 16px;
+  font-size: 15px !important;
+  white-space: nowrap;
+}
+#app .lobby .btn.mainBtn {
+  background: #131a23 !important;
+  color: #fff !important;
+  border-color: #131a23 !important;
+}
+#app .lobby :is(.btn, .waiting) svg,
+body:has(.lobby) #bar .btn svg {
+  width: 18px;
+  height: 18px;
+  color: inherit !important;
+  filter: none;
+}
+#app .lobby .inline .btn svg {
+  display: none;
+}
+#app .lobby .btn:hover,
+body:has(.lobby) #bar .btn:hover {
+  border-color: #ed711c !important;
+}
+#app .lobby .lobbyOptions {
+  display: inline-block;
+  color: #323a44;
+  font:
+    460 14px/1.45 InterSRT,
+    sans-serif;
+  margin-top: 26px;
+  text-underline-offset: 5px;
+}
+#app .lobby .welcomeText {
+  display: none;
+}
+#tryMode {
+  border-radius: 10px;
+  font-family: InterSRT, sans-serif;
+  font-weight: 430;
+}
+#tryMode :is(input, select, button, .startDemo) {
+  border-radius: 5px;
+}
+#tryMode .startDemo {
+  background: #161b23;
+}
+@media (max-width: 800px) and (orientation: portrait) {
+  body:has(.lobby) #app {
+    padding: 14px 0 34px;
+    height: auto;
+    min-height: calc(100dvh - 64px);
+    align-content: center;
+  }
+  body:has(.lobby) #bar {
+    height: 62px;
+  }
+  #app .menu.lobby {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    max-width: 550px;
+  }
+  #app .lobby .boardShot {
+    grid-row: 1;
+  }
+  #app .lobby .lobbyTitle {
+    font-size: clamp(32px, 8.6vw, 51px);
+  }
+  #app .lobby .captionGame {
+    margin-bottom: 11px;
+  }
+  #app .lobby .lobbyDesc {
+    margin: 13px 0 20px;
+  }
+  #app .lobby #languageButton {
+    bottom: 0;
+    font-size: 12px !important;
+  }
+  #app .lobby .lobbyOptions {
+    margin-top: 22px;
+  }
+  #app .lobby .menuBtns .btn {
+    font-size: 14px !important;
+    padding: 10px 14px;
+    height: 44px;
+  }
+}
+@media (max-height: 580px) and (orientation: landscape) {
+  body:has(.lobby) #bar {
+    height: 50px;
+  }
+  body:has(.lobby) #app {
+    min-height: calc(100dvh - 50px);
+    padding: 18px 0;
+  }
+  #app .menu.lobby {
+    grid-template-columns: 1fr 1fr;
+    gap: 4%;
+  }
+  #app .lobby .lobbyTitle {
+    font-size: clamp(23px, 3.8vw, 37px);
+  }
+  #app .lobby .lobbyDesc {
+    margin: 8px 0 12px;
+    font-size: 14px;
+  }
+  #app .lobby .captionGame {
+    font-size: 10px;
+    margin-bottom: 8px;
+  }
+  #app .lobby .menuBtns .btn {
+    height: 36px;
+    font-size: 12px !important;
+    padding: 6px 10px;
+  }
+  #app .lobby .lobbyOptions {
+    font-size: 12px;
+    margin-top: 12px;
+  }
+  #app .lobby #languageButton {
+    bottom: 0;
+  }
+}
+@media (max-width: 369px) {
+  body:has(.lobby) #bar .btn {
+    width: 32px;
+    height: 32px;
+  }
+}
+#app .lobby #languageButton {
+  top: auto !important;
+}
+#app .lobby .lobbyOptions {
+  text-decoration: underline;
+}
+#app .lobby .lobbyTitle {
+  text-wrap: balance;
+}
+/* Logo resmi, sama dengan navigasi utama */
+body #bar a.brand {
+  background: #fff !important;
+  display: inline-flex !important;
+  align-items: center;
+  gap: clamp(5px, 0.6vw, 20px);
+  flex: none;
+  width: auto;
+}
+body #bar a.brand img[data-srt-mark],
+body #bar a.brand img[data-srt-words] {
+  display: block !important;
+  height: clamp(18px, 1.55vw, 5vh) !important;
+  width: auto !important;
+  max-width: none;
+  border-radius: 0;
+  transform: none;
+  filter: none;
+  object-fit: contain;
+}
+body:has(.lobby) #bar a.brand img {
+  height: clamp(21px, 2.1vw, 5vh) !important;
+}
+@media (max-width: 319px) {
+  body #bar a.brand img[data-srt-words] {
+    display: none !important;
+  }
+}
+@media (min-width: 1550px) {
+  body:has(.lobby) #bar {
+    height: 4.8vw;
+  }
+  body:has(.lobby) #bar .brand:before {
+    font-size: 1.45vw;
+  }
+  body:has(.lobby) #bar nav,
+  #app .lobby .menuBtns,
+  #app .lobby .inline {
+    gap: 0.65vw;
+  }
+  #app .lobby #languageButton {
+    bottom: -3.7vw;
+  }
+  body:has(.lobby) #app {
+    min-height: calc(100dvh - 4.8vw);
+  }
+  #app .lobby .lobbyTitle {
+    font-size: min(4.6vw, 11vh);
+  }
+  #app .lobby .lobbyDesc {
+    font-size: 1.3vw;
+    max-width: 31vw;
+    margin: 1.3vw 0 1.9vw;
+  }
+  #app .lobby .captionGame,
+  #app .lobby .lobbyOptions {
+    font-size: 0.94vw;
+  }
+  #app .lobby .menuBtns .btn,
+  body:has(.lobby) #bar .btn,
+  #app .lobby #languageButton {
+    font-size: 1vw !important;
+    height: 3.2vw;
+    padding: 0 1vw;
+  }
+  body:has(.lobby) #bar .btn,
+  #app .lobby #languageButton {
+    height: 2.5vw;
+    width: 2.5vw;
+    padding: 0.4vw;
+  }
+  #app .lobby :is(.btn, .waiting) svg,
+  body:has(.lobby) #bar .btn svg {
+    width: 1.25vw;
+    height: 1.25vw;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .lobby .console,
+  .lobby .boardShot {
+    animation: lobbyOpen 0.44s ease-out both;
+  }
+  .lobby .boardShot {
+    animation-delay: 0.06s;
+  }
+  @keyframes lobbyOpen {
+    from {
+      opacity: 0;
+      translate: 0 10px;
+    }
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+}
+
+@media (min-width: 320px) and (max-width: 480px) {
+  body:has(.lobby) #bar a.brand img {
+    height: clamp(17px, 5vw, 21px) !important;
+  }
+  body #bar a.brand {
+    gap: 4px;
+  }
+  body #bar a.brand:before {
+    font-size: 18px;
+  }
+}
+#app .lobby .boardShot {
+  background-color: #eff1f2;
+}

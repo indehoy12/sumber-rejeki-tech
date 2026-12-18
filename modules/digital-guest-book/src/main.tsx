@@ -1,0 +1,8 @@
+import '../../shell.js'
+import React from 'react'
+import {createRoot} from 'react-dom/client'
+import {HashRouter} from 'react-router-dom'
+import App from './App'
+import {Store} from './store'
+import './index.css'
+createRoot(document.getElementById('root')!).render(<React.StrictMode><HashRouter><Store><App/></Store></HashRouter></React.StrictMode>)

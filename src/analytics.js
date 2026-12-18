@@ -3,7 +3,7 @@
 //   VITE_GA_MEASUREMENT_ID       ID Google Analytics 4, mis. G-XXXXXXXXXX
 // Bila keduanya kosong, tidak ada skrip pelacakan yang dimuat sama sekali.
 // Klik tombol WhatsApp & CTA konsultasi dicatat sebagai event ke GA4 (jika aktif).
-const env = import.meta.env;
+
 
 const addScript = (attrs) => {
   const s = document.createElement('script');
@@ -12,8 +12,8 @@ const addScript = (attrs) => {
 };
 
 export const initAnalytics = () => {
-  const cf = env.VITE_CF_ANALYTICS_TOKEN;
-  const ga = env.VITE_GA_MEASUREMENT_ID;
+  const cf = import.meta.env.VITE_CF_ANALYTICS_TOKEN;
+  const ga = import.meta.env.VITE_GA_MEASUREMENT_ID;
 
   if (cf) {
     addScript({ defer: '', src: 'https://static.cloudflareinsights.com/beacon.min.js', 'data-cf-beacon': JSON.stringify({ token: cf }) });

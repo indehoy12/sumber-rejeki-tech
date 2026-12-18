@@ -1,0 +1,54 @@
+/* Replaced by the game or demo on first render. */
+.srtWait {
+  display: grid;
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  background: white;
+  align-content: center;
+  padding: 0 5.25vw;
+  gap: 5vw;
+  grid-template-columns: 2fr 3fr;
+  align-items: center;
+  pointer-events: none;
+}
+.srtWait i {
+  height: clamp(150px, 26vw, 50vh);
+  background: #eef0f2 linear-gradient(110deg, transparent 28%, #fbfbfc 50%, transparent 72%) 100% 0/260% 100%;
+  border-radius: 6px;
+}
+.srtWait i:first-child {
+  height: clamp(100px, 14vw, 220px);
+  mask: linear-gradient(
+    #000 0 24%,
+    transparent 24% 40%,
+    #000 40% 48%,
+    transparent 48% 59%,
+    #000 59% 67%,
+    transparent 67% 80%,
+    #000 80%
+  );
+}
+@media (max-width: 720px) {
+  .srtWait {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .srtWait i:first-child {
+    order: 1;
+    width: 80%;
+  }
+  .srtWait i:last-child {
+    height: 52vw;
+  }
+}
+@keyframes srtWaiting {
+  to {
+    background-position: -70% 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .srtWait i {
+    animation: srtWaiting 1.3s linear infinite;
+  }
+}

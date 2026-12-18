@@ -1,0 +1,7 @@
+/products/event-game /games 301
+/products/:slug /event-wedding/:slug 301
+/products /event-wedding 301
+/website-development /website 301
+/custom-software-development /website/custom-app 301
+/solutions / 301
+/demo /portfolio 301

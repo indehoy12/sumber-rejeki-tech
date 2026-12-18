@@ -5,6 +5,7 @@ import './index.css'
 import { LanguageProvider } from './contexts/LanguageContext.jsx'
 import { initAnalytics } from './analytics.js'
 
+document.querySelectorAll('[data-srt]').forEach((el) => el.remove())
 initAnalytics()
 
 ReactDOM.createRoot(document.getElementById('root')).render(
