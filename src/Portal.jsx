@@ -1,3 +1,4 @@
+import { demoFeatures } from './data/demoFeatures'
 import useReveal from './hooks/useReveal'
 import useShowcase from './hooks/useShowcase'
 import Picture from './components/Picture'
@@ -7,7 +8,6 @@ import {
   Pause,
   Play,
   ArrowRight,
-  ArrowUpRight,
   ChevronRight,
   Menu,
   X,
@@ -105,7 +105,7 @@ export function Shell() {
               <span className={en ? 'current' : ''}>EN</span>
             </button>
             <Link className="btn compact navcta" to="/contact">
-              {en ? 'Get in touch' : 'Konsultasi'} <ArrowUpRight />
+              {en ? 'Get in touch' : 'Konsultasi'}
             </Link>
             <button
               className="touchOnly"
@@ -146,7 +146,7 @@ export function Shell() {
             <Link to="/faq">FAQ</Link>
             <Link to="/contact">{en ? 'Contact us' : 'Hubungi kami'}</Link>
             <a href={waLink()} target="_blank" rel="noopener noreferrer">
-              WhatsApp <ArrowUpRight aria-hidden="true" />
+              WhatsApp
             </a>
           </div>
           <div>
@@ -154,7 +154,6 @@ export function Shell() {
             {Object.entries(SITE.social).map(([n, u]) => (
               <a key={u} href={u} target="_blank" rel="noopener noreferrer">
                 {n === 'tiktok' ? 'TikTok' : n[0].toUpperCase() + n.slice(1)}{' '}
-                <ArrowUpRight aria-hidden="true" />
               </a>
             ))}
           </div>
@@ -307,7 +306,6 @@ function Callout() {
         </div>
         <Link className="btn" to="/contact">
           {en ? 'Get in touch' : 'Mulai konsultasi'}
-          <ArrowUpRight />
         </Link>
       </aside>
     </div>
@@ -366,7 +364,6 @@ export function Home() {
             </p>
             <Link className="jump" to="/#layanan">
               {en ? 'Our services' : 'Lihat layanan'}
-              <ArrowDown />
             </Link>
           </div>
           <Link
@@ -386,7 +383,6 @@ export function Home() {
           <h2>{en ? 'Services' : 'Layanan kami'}</h2>
           <Link className="textlink" to="/portfolio">
             {en ? 'Browse demos' : 'Lihat semua demo'}
-            <ArrowUpRight />
           </Link>
         </div>
         {groups.map((g, i) => (
@@ -398,7 +394,6 @@ export function Home() {
               </h3>
             </div>
             <p>{blurbs[i]}</p>
-            <ArrowUpRight />
           </Link>
         ))}
       </section>
@@ -416,7 +411,7 @@ function DemoLink({ p, mode = '', className = 'btn' }) {
     className,
     children: (
       <>
-        {p.time ? (en ? 'Play now' : 'Mainkan') : en ? 'Try demo' : 'Coba demo'} <ArrowUpRight />
+        {p.time ? (en ? 'Play now' : 'Mainkan') : en ? 'Try demo' : 'Coba demo'}
       </>
     ),
   }
@@ -807,7 +802,7 @@ export function Product({ group }) {
               <div className="chips">
                 {p.paths.map((path) => (
                   <a key={path} href={p.demo + '#' + (slug === 'event-dashboard' ? '' : '/') + path}>
-                    {sections[path]} <ArrowUpRight aria-hidden="true" />
+                    {sections[path]}
                   </a>
                 ))}
               </div>
@@ -826,7 +821,7 @@ export function Product({ group }) {
                   : 'Nama, produk, dan data pada contoh bersifat fiktif. Tampilan, konten, dan proses bisnis dapat disesuaikan.'}
             </p>
             <Link className="textlink" to={'/contact?produk=' + slug + (game ? '&mode=' + mode : '')}>
-              {en ? 'Request a quote' : 'Minta penawaran'} <ArrowUpRight />
+              {en ? 'Request a quote' : 'Minta penawaran'}
             </Link>
           </div>
         </div>
@@ -854,6 +849,10 @@ export function Product({ group }) {
       {p.brand && (
         <div className="wrap">
           <aside className="brief">
+            {!en && demoFeatures[slug]&&<div className="includedWeb">
+              <h3>Fitur yang bisa dicoba</h3>
+              {demoFeatures[slug].map(item=><div className="step" key={item}><Check/>{item}</div>)}
+            </div>}
             <h3>{en ? 'Planning a project' : 'Yang perlu disiapkan'}</h3>
             <p>
               {en

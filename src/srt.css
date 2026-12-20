@@ -147,13 +147,11 @@ button:disabled {
 .btn svg,
 .textlink svg,
 .jump svg,
-.service svg,
 .featuredBtn svg {
   transition: transform 0.22s;
 }
 .btn:hover svg,
 .featuredBtn:hover svg,
-.service:hover svg,
 .textlink:hover svg {
   transform: translate(2px, -2px);
 }
@@ -426,7 +424,7 @@ button:disabled {
 }
 .service {
   display: grid;
-  grid-template-columns: 1fr 0.87fr auto;
+  grid-template-columns: 1fr 0.87fr;
   align-items: center;
   gap: 6%;
   padding: 2.0625rem 0;
@@ -455,11 +453,7 @@ button:disabled {
   margin-top: 0;
   font-size: 1rem;
 }
-.service svg {
-  height: 1.9375rem;
-  width: 1.9375rem;
-  stroke-width: 1.4;
-}
+
 .service:hover {
   color: #b54d18;
 }
@@ -1227,7 +1221,7 @@ button:disabled {
     gap: 4px;
   }
   .service {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr;
     gap: 0.6875rem 0.9375rem;
     align-items: start;
     padding-block: 1.5rem;
@@ -1239,11 +1233,7 @@ button:disabled {
   .service h3 {
     font-size: 1.5625rem;
   }
-  .service svg {
-    grid-area: 1/2;
-    height: 1.375rem;
-    width: 1.375rem;
-  }
+
   .service sup {
     font-size: 0.6875rem;
     top: -0.75em;
@@ -1685,3 +1675,9 @@ img[data-pending] {
     line-height: 1.4;
   }
 }
+
+.services .textlink, .jump { text-decoration: underline; text-underline-offset: .3em; text-decoration-color: #aab3bd; }
+.service:focus-visible h3, .service:hover h3 { text-decoration: underline; text-underline-offset: .16em; text-decoration-thickness: 1px; }
+
+.includedWeb {margin-bottom: 2.5rem}
+.includedWeb h3 {margin-bottom: 1rem}

@@ -1,3 +1,4 @@
+import { roundId } from '../../../arcade/device.mjs'
 import {bank} from './defaults.mjs'
 import {validateBank,eligible,drawDeck} from './bank.mjs'
 export function initial(){
@@ -81,7 +82,7 @@ function award(s){
  const reward=qualified.find(r=>r.stock>used.filter(x=>x.rewardId===r.id).length)
  if(!reward){g.note=qualified.length?'Stok hadiah untuk skor ini sudah habis.':'Skor belum mencapai ambang hadiah.';return}
  g.prize=reward.name;g.rewardId=reward.id
- do{g.code='QC-'+crypto.randomUUID().replaceAll('-','').slice(0,10).toUpperCase()}while(s.history.some(r=>r.code===g.code))
+ do{g.code='QC-'+roundId().replaceAll('-','').slice(0,10).toUpperCase()}while(s.history.some(r=>r.code===g.code))
 }
 function finish(s,t,why){
  const g=s.g
@@ -135,7 +136,7 @@ function participant(s,a,admin){
 function begin(s,p,t,origin){
  const l=s.c.levels[p.index]
  const seed=s.c.fixed?(148791+p.index*6329+s.session*31):crypto.getRandomValues(new Uint32Array(1))[0]
- s.g={...p,id:crypto.randomUUID(),origin:origin||'',deck:drawDeck(s.c,l,seed),
+ s.g={...p,id:roundId(),origin:origin||'',deck:drawDeck(s.c,l,seed),
   time:l.time,start:t+s.c.count*1000,since:0,turn:0,due:null,last:null,details:[],correct:0,wrong:0,expired:0,answerMs:0,combo:0,best:0,score:0,code:'',claimed:0,prize:'',rewardId:''}
  s.phase=s.c.count?'count':'play'
 }

@@ -1,3 +1,4 @@
+import { roundId } from '../../../arcade/device.mjs'
 import * as rules from './rules.mjs'
 // Shared deterministic simulation for the game screen, operator and event server.
 export function initial(){
@@ -65,7 +66,7 @@ function award(s){
  const reward=qualified.find(r=>r.stock>used.filter(x=>x.rewardId===r.id).length)
  if(!reward){g.note=qualified.length?'Stok hadiah untuk skor ini sudah habis.':'Skor belum mencapai ambang hadiah.';return}
  g.prize=reward.name;g.rewardId=reward.id
- do{g.code='LW-'+crypto.randomUUID().replaceAll('-','').slice(0,10).toUpperCase()}while(s.history.some(r=>r.code===g.code))
+ do{g.code='LW-'+roundId().replaceAll('-','').slice(0,10).toUpperCase()}while(s.history.some(r=>r.code===g.code))
 }
 function finish(s,t,why){
  const g=s.g
@@ -103,7 +104,7 @@ function participant(s,a,admin){
 function begin(s,p,t,origin){
  const l=s.c.levels[p.index]
  const seed=s.c.fixed?0:crypto.getRandomValues(new Uint16Array(1))[0]
- s.g={...p,id:crypto.randomUUID(),origin:origin||'',seed,time:l.time,start:t+s.c.count*1000,since:0,turn:0,last:null,details:[],
+ s.g={...p,id:roundId(),origin:origin||'',seed,time:l.time,start:t+s.c.count*1000,since:0,turn:0,last:null,details:[],
   summary:'',score:0,cause:'',code:'',claimed:0,prize:'',rewardId:''}
  rules.start(s,l,s.policy?.training?[]:issued(s))
  s.phase=s.c.count?'count':'play'

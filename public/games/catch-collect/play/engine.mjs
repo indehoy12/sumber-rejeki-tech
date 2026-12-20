@@ -1,3 +1,4 @@
+import { roundId } from '../../../arcade/device.mjs'
 // One shared simulation for the local kiosk, event host and operator preview.
 export const kinds=['candy','choco','donut','star','clock','trash']
 export const labels=['Permen','Cokelat','Donat','Bintang','Jam','Sampah']
@@ -84,7 +85,7 @@ function award(s){
  const reward=qualified.find(r=>r.stock>used.filter(x=>x.rewardId===r.id).length)
  if(!reward){g.note=qualified.length?'Stok hadiah untuk skor ini sudah habis.':'Skor belum mencapai ambang hadiah.';return}
  g.prize=reward.name;g.rewardId=reward.id
- do{g.code='CC-'+crypto.randomUUID().replaceAll('-','').slice(0,10).toUpperCase()}while(s.history.some(r=>r.code===g.code))
+ do{g.code='CC-'+roundId().replaceAll('-','').slice(0,10).toUpperCase()}while(s.history.some(r=>r.code===g.code))
 }
 function finish(s,t,why){
  const g=s.g
@@ -136,7 +137,7 @@ function participant(s,a,admin){
 }
 function begin(s,p,t,origin){
  const l=s.c.levels[p.index]
- s.g={...p,id:crypto.randomUUID(),origin:origin||'',seed:s.c.fixed?(148791+p.index*6329+s.session*31):crypto.getRandomValues(new Uint32Array(1))[0]||1,
+ s.g={...p,id:roundId(),origin:origin||'',seed:s.c.fixed?(148791+p.index*6329+s.session*31):crypto.getRandomValues(new Uint32Array(1))[0]||1,
   time:l.time,start:t+s.c.count*1000,x:.5,next:0,events:[],caught:0,missed:0,trash:0,combo:0,best:0,bonus:0,score:0,code:'',claimed:0,prize:'',rewardId:''}
  s.phase=s.c.count?'count':'play'
 }

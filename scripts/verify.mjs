@@ -12,6 +12,8 @@ const html = (path) => readFileSync('dist' + path, 'utf8')
 assert.equal(existsSync('dist/admin'), false)
 assert.ok(html('/index.html').includes('class="boot"'))
 for (const game of games) {
+  assert.match(html(game.demo + 'index.html'), /arcade\/boot\.js/)
+  assert.match(html(game.demo + 'audio.mjs'), /arcade\/device\.mjs/)
   assert.doesNotMatch(game.name, /\bHD\b/)
   assert.doesNotMatch(html(game.demo + 'index.html'), /\bHD\b/)
   assert.match(html(game.demo + 'game.mjs'), /data-srt-mark/)
@@ -43,6 +45,10 @@ for (const page of [
   '/_headers',
   '/_redirects',
   '/arcade/qr.mjs',
+  '/arcade/boot.js',
+  '/arcade/device.mjs',
+  '/brand/tour.css',
+  '/brand/tour.js',
 ])
   expect(page)
 for (const name of [

@@ -4,7 +4,6 @@ import { SITE, waLink, formServiceConfigured } from './config/site'
 import { modes, groupInfo, inventory } from './data/library'
 import { useLanguage } from './hooks/useLanguage'
 import Seo from './components/Seo'
-import { ArrowUpRight } from 'lucide-react'
 export default function Consult() {
   const [q] = useSearchParams(),
     list = inventory,
@@ -69,7 +68,6 @@ export default function Consult() {
           <div className="actions">
             <a href={waLink(intro)} className="textlink" target="_blank" rel="noreferrer">
               WhatsApp {SITE.phoneDisplay}
-              <ArrowUpRight />
             </a>
           </div>
           <p>
@@ -146,7 +144,6 @@ export default function Consult() {
           </small>
           <button disabled={busy} className="btn">
             {busy ? '…' : en ? 'Continue' : 'Lanjutkan'}
-            <ArrowUpRight />
           </button>
           <div role="status">{msg}</div>
         </form>

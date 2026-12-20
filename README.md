@@ -8,9 +8,19 @@ Situs pemasaran dan galeri interaktif untuk tiga kelompok layanan. Semua demo di
 - Di halaman kategori dan Galeri Demo, pilih susunan gambar atau daftar. Pilihan tersimpan selama tab terbuka.
 - Setiap game memiliki menu ringkas dengan gambar arena, durasi, aturan serta akses pengaturan. Tema di dalam arena mengikuti permainan masing-masing.
 - Berkas foto disertakan di folder `public/studio/`. Foto adalah ilustrasi untuk contoh produk. Rincian sumber dan fotografer ada di `public/licenses/photography.txt`. Foto tidak menyatakan hubungan kerja dengan pemilik merek atau acara yang terlihat.
-- Ubah pilihan unggulan pada `showcase` di `src/Portal.jsx`. Untuk mengganti foto layanan, ubah `sitePhotos` di `src/Try.jsx`. Jalankan kembali build setelah perubahan.
+- Ubah pilihan unggulan pada `showcase` di `src/Portal.jsx`. Untuk mengganti foto layanan, ubah `sitePhotos` di `src/Website.jsx`. Jalankan kembali build setelah perubahan.
 - Data judul dan petunjuk pada menu permainan dibentuk otomatis dari katalog oleh `scripts/modules.mjs`. Pakai aset logo resmi di folder `public/brand/` untuk permainan dan `src/assets/` untuk navigasi.
 - Format pratinjau arena memakai berkas `public/previews/<slug>-2.jpg`. Nama berkas ini juga dipakai oleh menu game. Pertahankan ukurannya dengan rasio 16 banding 10.
+
+## Tentang paket ini
+
+Arsip berisi proyek sumber lengkap. Gunakan salinan kerja terpisah dari produksi. Pertahankan arsip ini sebagai berkas privat karena konfigurasi lokal, dependensi lama dan riwayat Git dari pengirim ikut tersimpan. Hanya isi hasil build `dist/` yang ditujukan untuk publik. Jangan unggah seluruh ZIP ke hosting statis.
+
+- Di beranda, judul dan uraian masing-masing layanan tetap dapat diklik. Panah berulang dihilangkan. Kontrol navigasi dan label demo tetap tersedia.
+- Di menu Panduan pada lima aplikasi acara, pilih tahap untuk langsung membuka layar terkait. Penghitung menunjukkan halaman yang sudah dibuka. Menutup atau memuat ulang halaman mengulang hitungan tur.
+- Aplikasi contoh menggunakan data fiktif. Formulir, transaksi, nomor, jadwal, konfirmasi dan pembayaran simulasi tidak terhubung ke layanan produksi. Gunakan data contoh tanpa dokumen pribadi. Konsultasi SRT dan tautan komunikasi di luar simulasi tetap terpisah.
+- Di bagian website, coba tombol perangkat. Lebar pratinjau mengikuti ruang yang tersedia di layar. Untuk melihat tampilan desktop penuh, gunakan laptop.
+- Pasang dependensi ulang dengan `npm ci` di direktori sumber sebelum menjalankan Vite, terutama jika berganti sistem operasi. Perintah ini mengganti folder `node_modules` pada salinan kerja sesuai `package-lock.json`.
 
 ## Mulai di Windows dan VS Code
 
@@ -56,6 +66,15 @@ Game mendukung demo main bebas, tukar hadiah, kompetisi, registrasi, panggung, t
 
 Skor, status penukaran dan stok pada demo hanya untuk sesi permainan tersebut. QR berisi token contoh SRT-DEMO. Mode misi menampilkan satu pos. Untuk acara sungguhan gunakan instalasi privat per klien dan database masing-masing game, dengan validasi hadiah, konfigurasi operator, serta sinkronisasi antarperangkat. Jangan menggunakan situs pemasaran untuk menangani data peserta asli. Katalog memakai bahasa Indonesia dan Inggris. Sebagian petunjuk dan demo tetap berbahasa Indonesia.
 
+## Uji sebelum publikasi
+
+1. Dari `/games/penalty-kick/play/`, pilih Mulai Main. Ketuk ruang kosong di dalam gawang atau geser bola ke arah gawang. Sesudah animasi, periksa penghitung bola. Putar perangkat dan coba jeda. Jika halaman menampilkan tombol Coba lagi, periksa jaringan, jalur absolut dan respons modul `.mjs` di hosting. Pastikan modul disajikan sebagai JavaScript, bukan halaman HTML. Publikasikan isi build pada akar domain.
+2. Coba aplikasi pemesanan. Pesan satu sesi esok hari, lalu buka riwayat. Batalkan dan periksa bahwa jam tersebut bisa dipilih lagi. Di demo toko, ubah varian dan jumlah, pilih pengiriman, lalu periksa subtotal dan total.
+3. Daftarkan pengunjung lalu catat keluar. Di inventaris, pinjam beberapa unit atas nama berbeda dan lakukan pengembalian sebagian. Pastikan alat yang dipinjam tidak bisa langsung dihapus. Gunakan tab laporan dan ekspor CSV untuk mengecek data.
+4. Di anggaran, catat satu pos pemasukan dan satu pengeluaran. Saldo kas adalah pemasukan aktual dikurangi biaya aktual. Pada vendor, ubah nilai pembayaran untuk mencoba cicilan. Di papan tugas, pilih judul untuk mengedit rincian dan memeriksa aktivitas.
+5. Di sertifikat, pilih peran dan judul acara. Isi satu nama per baris. Pilih Terbitkan daftar contoh, buka salah satu penerima lalu coba kode QR pada kolom verifikasi. Penerbitan mengganti daftar sebelumnya. Hasil PNG atau cetak PDF tersedia per penerima. QR hanya merujuk ke data sesi ini.
+6. Di photobooth, gunakan foto contoh atau file lokal. Kamera membutuhkan izin dan HTTPS atau localhost. Pilih kolase untuk menggabungkan hingga tiga foto. Coba Unduh PNG, kemudian hapus galeri. Kamera fisik dan hasil cetak perlu diperiksa pada perangkat tujuan.
+
 ## Pengaturan tanpa server
 
 - Tidak ada panel admin, login, SQL, atau koneksi ke Supabase. Sumber katalog, FAQ tambahan dan portofolio contoh ada di `src/data/library.js`. Jalankan build baru untuk memublikasikan perubahan.
@@ -74,7 +93,7 @@ npm run preview
 ```
 
 - **Uji hasil build** dengan URL yang dicetak perintah preview, umumnya `http://localhost:4173/`. Cek tautan langsung, muat ulang, dan tombol kembali pada satu demo tiap kategori.
-- **Upload manual** — Ekstrak ZIP Cloudflare dan unggah isi hasil build, dengan `index.html` pada tingkat teratas. Gunakan alamat pratinjau sebelum mengganti domain aktif. ZIP siap unggah memakai WhatsApp dan pengaturan bawaan.
+- **Upload manual** — Unggah isi folder `dist/` sesudah build berhasil, dengan `index.html` pada tingkat teratas. Gunakan alamat pratinjau sebelum mengganti domain aktif. ZIP siap unggah memakai WhatsApp dan pengaturan bawaan.
 - **Integrasi Git** — Gunakan direktori yang berisi `package.json` sebagai root, `npm run build` sebagai perintah build dan `dist` sebagai output. Atur Node 22.12+ atau 24 dan variabel publik saat build. Jangan mengunggah `node_modules`, `.env.local` atau arsip proyek ke folder publik.
 - **Domain** — Sesuaikan `VITE_SITE_URL` apabila memakai domain berbeda. Pratinjau dapat dijalankan di alamat lain. Alamat kanonis dan sitemap memakai domain utama.
 - Pertahankan folder `brand`, `games`, `demo`, `arcade` dan `previews`. Tidak diperlukan server demo Netlify. Peta rute lama ada di `public/_redirects` dan `src/App.jsx`.
@@ -86,7 +105,11 @@ npm run preview
 | `src/data/library.js` | Nama, deskripsi, langkah, kategori, sembilan mode dan alamat contoh |
 | `src/data/products.js` | Detail fitur asli 12 sistem acara |
 | `src/Portal.jsx`, `src/srt.css` | Beranda, galeri, navigasi, katalog, halaman detail |
-| `src/Try.jsx`, `src/try.css` | Simulasi baru dan pergantian ukuran layar |
+| `src/Try.jsx`, `src/try.css` | Kontrol demo, sertifikat dan photobooth |
+| `src/Website.jsx`, `src/data/demoFeatures.js` | Contoh website, pilihan produk dan ringkasan fitur |
+| `src/Operations.jsx`, `src/data/workflows.js` | Dashboard operasional dan data awal |
+| `src/showroom.css` | Tampilan responsif, dialog, animasi dan cetak |
+| `public/brand/tour.js`, `public/brand/tour.css` | Tahap panduan pada lima sistem acara melalui `modules/shell.js` |
 | `src/Consult.jsx`, `src/config/site.js` | Kontak dan draf konsultasi WhatsApp |
 | `modules/` | Kode sumber lima demo yang dikirim, navigasi dan gaya bersama |
 | `public/games/`, `public/arcade/` | Arena demo, simulasi mode, ilustrasi, musik, QR |

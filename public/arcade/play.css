@@ -144,16 +144,16 @@
   font-weight: 100 900;
   font-display: swap;
 }
-body:has(.lobby) {
+body.isMenu {
   background: #fff !important;
   overflow: auto;
   color: #131a23;
   font-family: InterSRT, sans-serif;
 }
-body:has(.lobby) :is(#scene, #stars) {
+body.isMenu :is(#scene, #stars) {
   display: none !important;
 }
-body:has(.lobby) #app {
+body.isMenu #app {
   width: 100%;
   display: grid;
   padding: 36px 0;
@@ -162,7 +162,7 @@ body:has(.lobby) #app {
   overflow: visible;
   place-items: center;
 }
-body:has(.lobby) #bar {
+body.isMenu #bar {
   width: 91%;
   height: 72px;
   border-bottom: 1px solid #d9dbdf;
@@ -171,8 +171,8 @@ body:has(.lobby) #bar {
   left: 0;
   transform: none;
 }
-body:has(.lobby) #bar .brand,
-body:has(.lobby) #bar .btn,
+body.isMenu #bar .brand,
+body.isMenu #bar .btn,
 #app .lobby #languageButton,
 #app .lobby .btn,
 #app .lobby .waiting {
@@ -192,16 +192,16 @@ body:has(.lobby) #bar .btn,
   text-decoration: none;
   filter: none !important;
 }
-body:has(.lobby) #bar .brand {
+body.isMenu #bar .brand {
   padding: 0 !important;
   border: 0 !important;
 }
 
-body:has(.lobby) #bar nav {
+body.isMenu #bar nav {
   gap: 7px;
   display: flex;
 }
-body:has(.lobby) #bar .btn,
+body.isMenu #bar .btn,
 #app .lobby #languageButton {
   height: 37px;
   width: 37px;
@@ -212,13 +212,13 @@ body:has(.lobby) #bar .btn,
   justify-content: center;
   padding: 7px;
 }
-body:has(.lobby) #bar .btn:before,
-body:has(.lobby) #bar .btn:after,
+body.isMenu #bar .btn:before,
+body.isMenu #bar .btn:after,
 #app .lobby .btn:after,
 #app .lobby .btn:before {
   display: none !important;
 }
-body:has(.lobby) #bar .btn[aria-pressed='true'] {
+body.isMenu #bar .btn[aria-pressed='true'] {
   background: #e6e9ec !important;
 }
 #app .lobby #languageButton {
@@ -338,7 +338,7 @@ body:has(.lobby) #bar .btn[aria-pressed='true'] {
   border-color: #131a23 !important;
 }
 #app .lobby :is(.btn, .waiting) svg,
-body:has(.lobby) #bar .btn svg {
+body.isMenu #bar .btn svg {
   width: 18px;
   height: 18px;
   color: inherit !important;
@@ -348,7 +348,7 @@ body:has(.lobby) #bar .btn svg {
   display: none;
 }
 #app .lobby .btn:hover,
-body:has(.lobby) #bar .btn:hover {
+body.isMenu #bar .btn:hover {
   border-color: #ed711c !important;
 }
 #app .lobby .lobbyOptions {
@@ -375,13 +375,13 @@ body:has(.lobby) #bar .btn:hover {
   background: #161b23;
 }
 @media (max-width: 800px) and (orientation: portrait) {
-  body:has(.lobby) #app {
+  body.isMenu #app {
     padding: 14px 0 34px;
     height: auto;
     min-height: calc(100dvh - 64px);
     align-content: center;
   }
-  body:has(.lobby) #bar {
+  body.isMenu #bar {
     height: 62px;
   }
   #app .menu.lobby {
@@ -415,10 +415,10 @@ body:has(.lobby) #bar .btn:hover {
   }
 }
 @media (max-height: 580px) and (orientation: landscape) {
-  body:has(.lobby) #bar {
+  body.isMenu #bar {
     height: 50px;
   }
-  body:has(.lobby) #app {
+  body.isMenu #app {
     min-height: calc(100dvh - 50px);
     padding: 18px 0;
   }
@@ -451,7 +451,7 @@ body:has(.lobby) #bar .btn:hover {
   }
 }
 @media (max-width: 369px) {
-  body:has(.lobby) #bar .btn {
+  body.isMenu #bar .btn {
     width: 32px;
     height: 32px;
   }
@@ -485,7 +485,7 @@ body #bar a.brand img[data-srt-words] {
   filter: none;
   object-fit: contain;
 }
-body:has(.lobby) #bar a.brand img {
+body.isMenu #bar a.brand img {
   height: clamp(21px, 2.1vw, 5vh) !important;
 }
 @media (max-width: 319px) {
@@ -494,13 +494,13 @@ body:has(.lobby) #bar a.brand img {
   }
 }
 @media (min-width: 1550px) {
-  body:has(.lobby) #bar {
+  body.isMenu #bar {
     height: 4.8vw;
   }
-  body:has(.lobby) #bar .brand:before {
+  body.isMenu #bar .brand:before {
     font-size: 1.45vw;
   }
-  body:has(.lobby) #bar nav,
+  body.isMenu #bar nav,
   #app .lobby .menuBtns,
   #app .lobby .inline {
     gap: 0.65vw;
@@ -508,7 +508,7 @@ body:has(.lobby) #bar a.brand img {
   #app .lobby #languageButton {
     bottom: -3.7vw;
   }
-  body:has(.lobby) #app {
+  body.isMenu #app {
     min-height: calc(100dvh - 4.8vw);
   }
   #app .lobby .lobbyTitle {
@@ -524,20 +524,20 @@ body:has(.lobby) #bar a.brand img {
     font-size: 0.94vw;
   }
   #app .lobby .menuBtns .btn,
-  body:has(.lobby) #bar .btn,
+  body.isMenu #bar .btn,
   #app .lobby #languageButton {
     font-size: 1vw !important;
     height: 3.2vw;
     padding: 0 1vw;
   }
-  body:has(.lobby) #bar .btn,
+  body.isMenu #bar .btn,
   #app .lobby #languageButton {
     height: 2.5vw;
     width: 2.5vw;
     padding: 0.4vw;
   }
   #app .lobby :is(.btn, .waiting) svg,
-  body:has(.lobby) #bar .btn svg {
+  body.isMenu #bar .btn svg {
     width: 1.25vw;
     height: 1.25vw;
   }
@@ -563,7 +563,7 @@ body:has(.lobby) #bar a.brand img {
 }
 
 @media (min-width: 320px) and (max-width: 480px) {
-  body:has(.lobby) #bar a.brand img {
+  body.isMenu #bar a.brand img {
     height: clamp(17px, 5vw, 21px) !important;
   }
   body #bar a.brand {
@@ -576,3 +576,23 @@ body:has(.lobby) #bar a.brand img {
 #app .lobby .boardShot {
   background-color: #eff1f2;
 }
+
+.retryGame { position:fixed; inset:0; z-index:8000; display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:24px; gap:16px; font:16px/1.5 InterSRT,sans-serif; background:white; color:#142744 }
+.retryGame button { background:#142744; color:white; border-radius:8px; padding:12px 22px }
+.retryGame a { text-decoration:underline }
+@supports not (height: 100dvh) {
+  body:not(.admin) { --top:clamp(54px,11vh,100px) }
+  body:not(.isMenu) #app { height:calc(var(--game-h,100vh) - var(--top)) }
+  #popup, #tryMode { max-height:calc(var(--game-h,100vh) - 24px); overflow:auto }
+}
+@media (max-width:740px), (max-height:520px) {
+  body.isMenu #app { padding-bottom:calc(44px + env(safe-area-inset-bottom,0px)); overflow:visible }
+  body.isMenu #bar { width:94%; padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px) }
+  #popup[open], #tryMode[open] { max-width:96vw; max-height:91vh; max-height:91dvh; overflow-y:auto; overscroll-behavior:contain; -webkit-overflow-scrolling:touch }
+  #popup input,#tryMode input,#tryMode select { font-size:16px }
+  body.playing #bar { padding-inline:env(safe-area-inset-left,0px) env(safe-area-inset-right,0px) }
+  body.playing #scene { filter:none!important; transform:none!important }
+  body.playing #stars .glint { display:none }
+  body.playing #app { padding-bottom:env(safe-area-inset-bottom,0px) }
+}
+

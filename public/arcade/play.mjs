@@ -1,3 +1,4 @@
+import { snapshot } from './device.mjs'
 import qr from './qr.mjs'
 // Public sample. The state lives only for this tab and never reaches the event backend.
 import { modes } from './modes.mjs'
@@ -36,7 +37,7 @@ function render(force = false) {
   if (!force && last === s.rev) return
   last = s.rev
   const prev = state
-  state = structuredClone(E.project(s, Date.now(), false, true))
+  state = snapshot(E.project(s, Date.now(), false, true))
   listener(state, force ? null : prev)
   const stage = s.policy.format?.kind === 'stage'
   controls.innerHTML = stage
@@ -206,6 +207,7 @@ export async function start(engine, profile, fn) {
   )
   const requested = new URLSearchParams(location.search).get('mode')
   selectMode(modes.some((m) => m[0] === requested) ? requested : 'free', E.initial().c.first)
+  document.dispatchEvent(new Event('srt-ready'))
   setInterval(() => {
     if (s.g) {
       E.advance(s)

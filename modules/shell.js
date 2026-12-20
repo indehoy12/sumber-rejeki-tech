@@ -3,6 +3,8 @@ import '@fontsource-variable/bricolage-grotesque'
 import '@fontsource/caveat/600.css'
 import '@fontsource/fraunces/600.css'
 import './shell.css'
+import '../public/brand/tour.css'
+import '../public/brand/tour.js'
 const { id, store, label, guide } = document.body.dataset
 if (id === 'ticketing-system') document.body.style.setProperty('--ticket-photo', 'url(/studio/concert.webp)')
 const nav = document.createElement('div')

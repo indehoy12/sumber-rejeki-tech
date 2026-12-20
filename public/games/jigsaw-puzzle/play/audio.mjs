@@ -1,8 +1,9 @@
+import { prefs } from '../../../arcade/device.mjs'
 import {state,asset} from './link.mjs'
 let clip
 export function stopClip(){clip?.pause();clip=null;if(ac&& !loop){ac.close().catch(()=>{});ac=null}}
 let ac,loop,tick=0,customMusic,src=''
-export let muted=localStorage.getItem('srt-jigsaw-silent')==='1'
+export let muted=prefs.getItem('srt-jigsaw-silent')==='1'
 const patterns={click:[660],slide:[392,523],miss:[349,294],return:[659,523],fit:[784,1047,1319],hint:[1047,1319],count:[523],go:[659,988],pause:[494,330],resume:[330,494],shuffle:[310,460,540,620],warn:[880],victory:[523,659,784,1047,784,1047,1319],fail:[494,440,349,294]}
 function note(hz,dt,duration,amp,type='sine',attack=.014){
  if(!ac||!amp)return
@@ -38,7 +39,7 @@ export function unlock(){
  if(!loop){loop=setInterval(background,295);background()}
 }
 export function toggle(){
- muted=!muted;localStorage.setItem('srt-jigsaw-silent',muted?'1':'0');if(!muted)unlock();background()
+ muted=!muted;prefs.setItem('srt-jigsaw-silent',muted?'1':'0');if(!muted)unlock();background()
  if(muted)ac?.suspend()
 }
 export function fx(k,preview=null){

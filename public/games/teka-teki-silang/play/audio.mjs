@@ -1,7 +1,8 @@
+import { prefs } from '../../../arcade/device.mjs'
 import {state,asset} from './link.mjs'
 const game=8
 const defaultMusic=()=>globalThis.gallery?.theme||'/arcade/art/7c2ae11c3000.mp3'
-export let muted=localStorage.getItem('srt-tts18-silent')==='1'
+export let muted=prefs.getItem('srt-tts18-silent')==='1'
 let track,clip,url='',context,watch,noise,canPlay=false
 const gainOf=n=>Math.max(0,Math.min(1,n/100))
 function background(){
@@ -30,7 +31,7 @@ export function unlock(){
  background()
 }
 export function toggle(){
- muted=!muted;localStorage.setItem('srt-tts18-silent',muted?'1':'0')
+ muted=!muted;prefs.setItem('srt-tts18-silent',muted?'1':'0')
  if(muted){background();context?.suspend().catch(()=>{})}else unlock()
 }
 export function stopClip(){

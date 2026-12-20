@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import { ArrowUpRight } from 'lucide-react'
 import Seo from '../components/Seo'
 import { useLanguage } from '../hooks/useLanguage'
 export default function About() {
@@ -35,7 +34,6 @@ export default function About() {
             <h2>{a.approachTitle}</h2>
             <Link className="btn" to="/contact">
               {a.ctaBtn}
-              <ArrowUpRight />
             </Link>
           </div>
           <div>

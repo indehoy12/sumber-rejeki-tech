@@ -1,3 +1,4 @@
+import { prefs } from '../../../arcade/device.mjs'
 import {lobby} from '/arcade/lobby.mjs'
 import {assetURLs} from './link.mjs'
 import {srtAsk,srtValidate} from './notice.mjs'
@@ -28,7 +29,7 @@ function measureFrames(){
 setTimeout(measureFrames,1400)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(measureFrames,350)})
 
-const localPerf=()=>localStorage.getItem('srt-tower-perf')
+const localPerf=()=>prefs.getItem('srt-tower-perf')
 const lite=()=>!!S?.c.perf||(localPerf()==null?(limited||slowFrames):localPerf()==='1')
 const motion=()=>S?.c.motion&&!lite()&&!reduce.matches
 function applyPerf(){
@@ -215,7 +216,7 @@ document.addEventListener('click',e=>{
  case 'install':install();break
  case 'perf':
  if(S.c.perf){toast('Mode performa aktif untuk semua layar. Buka pengaturan demo untuk mengubahnya.');break}
- localStorage.setItem('srt-tower-perf',lite()?'0':'1');applyPerf();header()
+ prefs.setItem('srt-tower-perf',lite()?'0':'1');applyPerf();header()
  toast(lite()?'Mode performa aktif. Efek visual dikurangi.':'Mode performa nonaktif.');break
  case 'full':(document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()).catch(()=>toast('Layar penuh tidak tersedia.'));break
  case 'sound':toggle();header();fx('click');break

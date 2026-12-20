@@ -605,3 +605,23 @@ body:has(#scoresScreen)>:not(#scoresScreen,#offline,srt-access){display:none!imp
 #scoresScreen .sc-card{text-align:center;padding:8vh 2vw;font-size:clamp(28px,5vw,90px)}
 
 *{scrollbar-color:transparent transparent}
+/* Keep the net, ball and score visible even if browser bars resize mid-shot. */
+body.playing {background:linear-gradient(#489de0 0 42%,#41985a 42%,#247941)}
+body.playing #scene {background-color:transparent;z-index:0}
+body.playing #app {isolation:isolate; z-index:1}
+body.playing #arena .pitch {touch-action:none; -webkit-touch-callout:none}
+body.playing #arena img {pointer-events:none; -webkit-user-drag:none}
+@media(max-width:640px) and (orientation:portrait) {
+  body.playing #arena {gap:clamp(16px,5vh,42px); padding-inline:0}
+  body.playing #arena .pitch {width:94vw;top:0; height:65.28vw; max-height:54vh;max-height:54dvh}
+  body.playing #arena .hint {max-width:93vw;line-height:1.45;font-size:clamp(12px,3.4vw,16px)}
+}
+@media(orientation:landscape) and (max-height:540px) {
+  body.playing {--top:46px}
+  body.playing #arena {padding:0;gap:0}
+  body.playing #arena .pitch {width:min(84vw,87vh);width:min(84vw,87dvh);top:0}
+  body.playing .hud {position:absolute; left:max(2vw,env(safe-area-inset-left));top:16%;flex-direction:column;gap:6px;width:auto;z-index:2}
+  body.playing .hud div {font-size:12px;min-width:70px;padding:6px}
+}
+@supports not (aspect-ratio:1) {.pitch{height:min(64vw,58vh)}}
+

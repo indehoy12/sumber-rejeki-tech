@@ -22,7 +22,16 @@ export function mount({el,l,g,send,asset}){
  el.addEventListener('pointermove',e=>{if(!drag&&e.pointerType!=='mouse')return
  const [x,y]=coords(e);if(drag||x>=0&&x<=1&&y>=0&&y<=1)aim(x,y)
  })
- el.addEventListener('pointercancel',()=>{drag=null})
+ const release=()=>{drag=null;aim(.5,.46)}
+ el.addEventListener('pointercancel',release)
+ el.addEventListener('lostpointercapture',release)
+ // A simple tap also works without dragging from the ball.
+ if(!window.PointerEvent){
+  el.querySelector('.goalbox').addEventListener('click',e=>{
+   const [x,y]=coords(e)
+   send({x,y})
+  })
+ }
  el.addEventListener('pointerup',e=>{
   if(drag!==e.pointerId)return
   drag=null;const [x,y]=coords(e)
@@ -32,7 +41,9 @@ export function mount({el,l,g,send,asset}){
 }
 export function press(e,x){
  if(x.ms<x.g.since||x.g.due!=null)return
- if(e.target.closest('#ball')){e.preventDefault();drag=e.pointerId;x.el.setPointerCapture(drag);return}
+ if(e.target.closest('#ball')){e.preventDefault();drag=e.pointerId
+  try{x.el.setPointerCapture?.(drag)}catch{drag=null}
+  return}
  if(e.target.closest('.goalbox')){e.preventDefault();const [a,b]=coords(e);x.send({x:a,y:b})}
 }
 export function key(e,x){
