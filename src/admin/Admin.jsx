@@ -110,8 +110,8 @@ export default function Admin() {
           <>
             <h2>Firebase belum terhubung</h2>
             <p>
-              Periksa <code>public/srt-firebase.json</code> dan isi <code>appCheckSiteKey</code> dengan site
-              key reCAPTCHA Enterprise. Konsultasi tetap tersedia melalui WhatsApp.
+              Konfigurasi web belum lengkap atau gagal dimuat. Periksa <code>public/srt-firebase.json</code>{' '}
+              dan pastikan versi terbaru sudah terbit. Konsultasi tetap tersedia melalui WhatsApp.
             </p>
           </>
         )}

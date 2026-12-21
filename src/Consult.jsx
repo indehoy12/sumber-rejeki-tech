@@ -11,6 +11,7 @@ export default function Consult() {
     list = inventory.filter((p) => !p.disabled),
     en = useLanguage().lang === 'en'
   const [ready, setReady] = useState(false)
+  const [withAppCheck, setWithAppCheck] = useState(false)
   const [via, setVia] = useState('wa')
   const attempt = useRef(null)
   useEffect(() => {
@@ -18,6 +19,7 @@ export default function Consult() {
     configuration().then((cfg) => {
       if (alive && cfg) {
         setReady(true)
+        setWithAppCheck(Boolean(cfg.appCheckSiteKey))
         setVia('form')
       }
     })
@@ -216,7 +218,7 @@ export default function Consult() {
               {ready && <option value="form">{en ? 'Contact form' : 'Formulir website'}</option>}
             </select>
           </label>
-          {ready && via === 'form' && (
+          {ready && withAppCheck && via === 'form' && (
             <small>
               {en ? 'Protected by Google reCAPTCHA.' : 'Dilindungi Google reCAPTCHA.'}{' '}
               <a

@@ -86,7 +86,7 @@ export const translations = {
         {
           "h": "3. Third-party services",
           "p": [
-            "WhatsApp opens a draft. Sending it is subject to WhatsApp policies. When enabled, contact requests are stored in Google Firebase for follow-up. Google App Check and reCAPTCHA help detect abuse."
+            "WhatsApp opens a draft. Sending it is subject to WhatsApp policies. When enabled, contact requests are stored in Google Firebase for follow-up. If enabled, Firebase App Check uses Google reCAPTCHA to help detect abuse."
           ]
         },
         {
@@ -248,7 +248,7 @@ export const translations = {
         {
           "h": "3. Layanan pihak ketiga",
           "p": [
-            "Tombol WhatsApp membuka draf. Pengiriman mengikuti kebijakan WhatsApp. Jika formulir aktif, data konsultasi disimpan di Google Firebase untuk ditindaklanjuti oleh pemilik. App Check dan reCAPTCHA dari Google membantu mencegah penyalahgunaan."
+            "Tombol WhatsApp membuka draf. Pengiriman mengikuti kebijakan WhatsApp. Jika formulir aktif, data konsultasi disimpan di Google Firebase untuk ditindaklanjuti oleh pemilik. Jika diaktifkan, Firebase App Check menggunakan Google reCAPTCHA untuk membantu mendeteksi penyalahgunaan."
           ]
         },
         {
