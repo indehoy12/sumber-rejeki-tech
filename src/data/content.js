@@ -10,7 +10,7 @@ export const FAQ_PAGE = {
   "items": [
     [
       "Apa itu Sumber Rejeki Tech?",
-      "Sumber Rejeki Tech adalah penyedia solusi teknologi digital yang berfokus pada pengembangan sistem untuk kebutuhan event dan bisnis, seperti pendaftaran peserta, check-in, buku tamu, sertifikat, hingga pengelolaan operasional acara."
+      "Sumber Rejeki Tech adalah penyedia solusi teknologi digital yang berfokus pada pengembangan sistem untuk kebutuhan event dan bisnis, seperti pendaftaran peserta, check-in, buku tamu, hingga pengelolaan operasional acara."
     ],
     [
       "Apakah Sumber Rejeki Tech merupakan Event Organizer?",
@@ -95,7 +95,7 @@ export const FAQ_PAGE_EN = {
   "items": [
     [
       "What is Sumber Rejeki Tech?",
-      "Sumber Rejeki Tech is a digital technology solution provider focused on developing systems for events and businesses, such as participant registration, check-in, guest books, certificates, and event operations management."
+      "Sumber Rejeki Tech is a digital technology solution provider focused on developing systems for events and businesses, such as participant registration, check-in, guest books, and event operations management."
     ],
     [
       "Is Sumber Rejeki Tech an Event Organizer?",

@@ -65,6 +65,7 @@ export function Shell() {
   const links = [
     ...groups.map((g) => ['/' + g, label(g, en)]),
     ['/portfolio', en ? 'Demos' : 'Galeri Demo'],
+    ['/paket', en ? 'Bundles' : 'Paket'],
     ['/about', en ? 'About' : 'Tentang'],
   ]
   return (
@@ -134,7 +135,7 @@ export function Shell() {
           </div>
           <div>
             <b>{en ? 'Services' : 'Layanan'}</b>
-            {links.slice(0, 4).map(([to, n]) => (
+            {links.slice(0, 5).map(([to, n]) => (
               <Link key={to} to={to}>
                 {n}
               </Link>
@@ -397,6 +398,11 @@ export function Home() {
           </Link>
         ))}
       </section>
+      <section className="wrap offerBand">
+        <div><span className="over">{en ? 'Service bundles' : 'Paket layanan'}</span>
+        <h2>{en ? 'What are you planning?' : 'Sedang menyiapkan acara atau mengembangkan usaha?'}</h2></div>
+        <Link className="btn" to="/paket">{en ? 'Explore bundles' : 'Lihat paket'}</Link>
+      </section>
       <div className="wash">
         <FAQ short />
       </div>
@@ -438,7 +444,7 @@ function Card({ p }) {
             </small>
           ) : (
             <small>
-              {p.brand
+              {p.custom ? en ? 'By request' : 'Sesuai kebutuhan' : p.brand
                 ? en
                   ? 'Sample site'
                   : 'Contoh web'
@@ -481,6 +487,7 @@ export function Catalog({ group }) {
           <p>{groupInfo[group][en ? 5 : 2]}</p>
         </div>
       </section>
+      {group==='website'&&<p className="wrap srtHint">{en?'Eight core options and four tailored services.':'Delapan pilihan utama dan empat layanan sesuai kebutuhan.'} <Link to="/paket">{en?'Explore bundles':'Lihat paket layanan'}</Link></p>}
       <Collection list={list} group={group} />
       {group === 'games' && <ModeList />}
       <Callout />
@@ -502,7 +509,7 @@ export function Gallery() {
           <p>
             {en
               ? 'Sample content only. Please use fictional data. Many demos are in Indonesian.'
-              : 'Semua contoh bisa dicoba di situs ini. Gunakan data fiktif. Transaksi, undangan, dan hadiah di demo hanya simulasi.'}
+              : '34 produk utama dan 4 layanan sesuai kebutuhan. Pakai data fiktif. Transaksi, hadiah, dan angka pada demo hanya simulasi.'}
           </p>
         </div>
       </section>
@@ -736,6 +743,7 @@ export function Product({ group }) {
                   : ' · Simulasi fitur'}
           </span>
           <h1>{title(p, en)}</h1>
+          {p.custom && <p className="srtCustom">{en ? 'By request. This demo illustrates a possible project. We confirm feasibility, features and timing during consultation.' : 'Sesuai kebutuhan. Demo ini menunjukkan contoh alur. Ketersediaan, fitur dan waktu pengerjaan dikonfirmasi saat konsultasi.'}</p>}
           <p>{en ? p.en : p.desc}</p>
           {game && (
             <label className="modefield">

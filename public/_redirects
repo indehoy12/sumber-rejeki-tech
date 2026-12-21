@@ -1,3 +1,6 @@
+/products/e-certificate /event-wedding 301
+/event-wedding/e-certificate /event-wedding 301
+/coba/sistem/e-certificate /event-wedding 301
 /products/event-game /games 301
 /products/:slug /event-wedding/:slug 301
 /products /event-wedding 301

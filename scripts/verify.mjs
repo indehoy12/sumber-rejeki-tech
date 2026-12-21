@@ -1,12 +1,19 @@
+import {bundles} from '../src/data/bundles.js'
 import assert from 'node:assert/strict'
 import { existsSync, readFileSync } from 'node:fs'
 import { inventory, detail, modes, games, systems, websites } from '../src/data/library.js'
 import { modes as runtime } from '../public/arcade/modes.mjs'
-assert.deepEqual([websites.length, systems.length, games.length], [12, 12, 15])
+assert.deepEqual([websites.length, systems.length, games.length], [12, 11, 15])
 assert.equal(systems.filter((p) => p.original).length, 5)
-assert.equal(new Set(inventory.map((p) => p.demo)).size, 39)
-assert.equal(new Set(inventory.map((p) => p.slug)).size, 39)
+assert.equal(new Set(inventory.map((p) => p.demo)).size, 38)
+assert.equal(new Set(inventory.map((p) => p.slug)).size, 38)
 assert.deepEqual(modes, runtime)
+assert.equal(inventory.filter(p=>!p.custom).length,34)
+assert.equal(bundles.length,6)
+assert.equal(new Set(bundles.map(b=>b.slug)).size,6)
+for(const b of bundles) for(const slug of b.items) assert.ok(inventory.find(p=>p.slug===slug&&!p.custom))
+assert.ok(existsSync('dist/paket/index.html'))
+assert.doesNotMatch(readFileSync('dist/sitemap.xml','utf8'), /e-certificate/)
 const expect = (path) => assert.ok(existsSync('dist' + path), 'File belum ada ' + path)
 const html = (path) => readFileSync('dist' + path, 'utf8')
 assert.equal(existsSync('dist/admin'), false)
@@ -73,4 +80,4 @@ for (const photo of [
 ])
   expect('/studio/' + photo + '.webp')
 assert.equal(existsSync('dist/mascot.webp'), false)
-console.log('Pemeriksaan berhasil untuk 39 detail, 39 demo, 15 video, dan 9 mode.')
+console.log('Pemeriksaan berhasil untuk 38 detail, 38 demo, 15 video, dan 9 mode.')

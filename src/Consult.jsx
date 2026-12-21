@@ -3,18 +3,21 @@ import { useState } from 'react'
 import { SITE, waLink, formServiceConfigured } from './config/site'
 import { modes, groupInfo, inventory } from './data/library'
 import { useLanguage } from './hooks/useLanguage'
+import { bundles } from './data/bundles'
 import Seo from './components/Seo'
 export default function Consult() {
   const [q] = useSearchParams(),
     list = inventory,
     en = useLanguage().lang === 'en'
-  const [slug, select] = useState(list.find((x) => x.slug === q.get('produk'))?.slug || '')
+  const startBundle = bundles.find(x=>x.slug===q.get('paket'))
+  const [slug, select] = useState(startBundle ? 'paket-'+startBundle.slug : list.find((x) => x.slug === q.get('produk'))?.slug || '')
+  const bundle = bundles.find(x=>'paket-'+x.slug===slug)
   const [mode, change] = useState(modes.find((x) => x[0] === q.get('mode'))?.[0] || '')
   const [msg, show] = useState(''),
     [busy, wait] = useState(false)
   const p = list.find((x) => x.slug === slug),
     product =
-      (p?.name || (en ? 'General' : 'Umum')) +
+      (bundle ? (en?'Bundle · '+bundle.en:'Paket '+bundle.name) : p?.name || (en ? 'General' : 'Umum')) +
       (p?.time && mode ? ' · ' + modes.find((m) => m[0] === mode)[1] : '')
   const intro =
     (en ? 'Hello SRT, I am interested in ' : 'Halo SRT, saya ingin berkonsultasi tentang ') + product + '.'
@@ -83,13 +86,14 @@ export default function Consult() {
             {en ? 'Service' : 'Layanan'}
             <select value={slug} onChange={(e) => select(e.target.value)}>
               <option value="">{en ? 'Help me choose' : 'Bantu saya memilih'}</option>
+              <optgroup label={en?'Bundles':'Paket layanan'}>{bundles.map(x=><option key={x.slug} value={'paket-'+x.slug}>{en?'Bundle · '+x.en:'Paket '+x.name}</option>)}</optgroup>
               {Object.entries(groupInfo).map(([k, n]) => (
                 <optgroup key={k} label={n[en ? 3 : 0]}>
                   {list
                     .filter((x) => x.group === k)
                     .map((a) => (
                       <option key={a.slug} value={a.slug}>
-                        {a.name}
+                        {a.name}{a.custom ? (en?' · by request':' · sesuai kebutuhan'):''}
                       </option>
                     ))}
                 </optgroup>
@@ -123,7 +127,7 @@ export default function Consult() {
           </label>
           <label>
             {en ? 'Project details' : 'Kebutuhan'}
-            <textarea name="need" rows="4" required maxLength="2200" />
+            <textarea name="need" rows="4" required maxLength="2200" placeholder={bundle ? (en?bundle.prepareEn:bundle.prepare) : (en?'Tell us your preferred date, audience or features':'Ceritakan target waktu, jumlah peserta atau fitur yang dibutuhkan')} />
           </label>
           <label>
             {en ? 'Send via' : 'Kirim melalui'}

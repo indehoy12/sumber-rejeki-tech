@@ -337,13 +337,6 @@ const flow = {
     'Tentukan penanggung jawab',
     'Tandai tugas yang selesai',
   ],
-  'e-certificate': [
-    'Sertifikat Digital',
-    'Peserta',
-    'Isi nama penerima',
-    'Pilih jenis sertifikat',
-    'Unduh sertifikat contoh',
-  ],
   'event-photobooth': [
     'Photobooth Digital',
     'Wedding',
@@ -533,6 +526,7 @@ export const websites = [
   en: rest[3],
   steps: rest.slice(0, 3),
   group: 'website',
+  custom: ['e-commerce','custom-app','redesign','maintenance'].includes(slug),
   demo: '/coba/website/' + slug,
 }))
 export const inventory = [...websites, ...systems, ...games]

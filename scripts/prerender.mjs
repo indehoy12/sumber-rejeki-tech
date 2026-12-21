@@ -11,6 +11,7 @@ const pages = [
   ...Object.entries(groupInfo).map(([g, v]) => ['/' + g, v[1], v[2]]),
   ...inventory.map((p) => [detail(p), p.name, p.desc]),
   ...Object.entries({
+    paket: 'Paket layanan',
     faq: 'Pertanyaan umum',
     about: 'Tentang kami',
     contact: 'Konsultasi',

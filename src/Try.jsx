@@ -2,7 +2,6 @@ import { demoFeatures } from './data/demoFeatures'
 import Website from './Website'
 import Operations from './Operations'
 import { flows } from './data/workflows'
-import QR from 'qrcode-generator'
 import { useEffect, useState, useRef } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import {
@@ -48,7 +47,7 @@ export default function Try() {
     [width, size] = useState(0),
     [id, reset] = useState(0)
   if (!p || p.original || p.disabled || type !== (p.brand ? 'website' : 'sistem')) return <NotFound />
-  const View = flows[slug] ? Operations : ['e-certificate', 'event-photobooth'].includes(slug) ? Studio : Website
+  const View = flows[slug] ? Operations : slug === 'event-photobooth' ? Studio : Website
   return (
     <div className="testing">
       <Seo noindex title={'Demo ' + p.name} />
@@ -122,13 +121,12 @@ export default function Try() {
   )
 }
 function Studio({ p }) {
-  const cert = p.slug === 'e-certificate',
+  const
     canvas = useRef(null),
     video = useRef(null),
     stream = useRef(null)
   const [tone, color] = useState('#16386c'),
-    [name, person] = useState(cert ? 'Rara Amelia' : 'SRT Conference'),
-    [type, role] = useState('Peserta'),
+    [name, person] = useState('SRT Conference'),
     [image, img] = useState(null),
     [camera, setCam] = useState(false),
     [error, err] = useState(''),
@@ -136,16 +134,9 @@ function Studio({ p }) {
     [layout, setLayout] = useState('Tunggal'),
     [count, countdown] = useState(0),
     [theme, setTheme] = useState('Klasik'),
-    [eventName, eventTitle] = useState('SRT Conference'),
-    [serial, issue] = useState('001'),
-    [batch, setBatch] = useState('Rara Amelia\nArdi Wijaya\nTia Putri'),
-    [issued, publish] = useState([]),
-    [lookup, verify] = useState(''),
     [message, say] = useState(''),
     [pending, request] = useState(false)
   const timer = useRef()
-  const registered=issued.find(r=>r.no===serial&&r.name===name&&r.event===eventName&&r.type===type)
-  const id=registered?'SRT-DEMO-'+serial:'DRAF DEMO'
   const [sampleBusy,loadingPhoto]=useState(false)
   function example(){
     stop();err('');loadingPhoto(true)
@@ -153,16 +144,6 @@ function Studio({ p }) {
     sample.onload=()=>{addPhoto(sample);loadingPhoto(false)}
     sample.onerror=()=>{err('Foto contoh belum termuat. Pilih foto lokal.');loadingPhoto(false)}
     sample.src='/studio/concert.webp'
-  }
-  const loadRecipient = r => {
-    person(r.name); issue(r.no); role(r.type); eventTitle(r.event); color(r.tone); setTheme(r.theme)
-  }
-  function generate(){
-    const names=[...new Set(batch.split('\n').map(v=>v.trim().slice(0,50)).filter(Boolean))]
-    if(!names.length || !eventName.trim()) return err('Lengkapi nama acara dan daftar penerima.')
-    if(names.length>25) return err('Masukkan maksimal 25 nama.')
-    const list=names.map((name,i)=>({name,no:String(i+1).padStart(3,'0'),type,event:eventName,tone,theme}))
-    publish(list); loadRecipient(list[0]); verify(''); err(''); say(list.length+' sertifikat contoh siap. Pilih penerima untuk membuka hasilnya.')
   }
   function addPhoto(photo){
     setShots(old=>[photo,...old].slice(0,6))
@@ -244,11 +225,11 @@ function Studio({ p }) {
     const c = canvas.current,
       g = c.getContext('2d'),
       w = 1200,
-      h = cert ? 840 : 1000
-    g.fillStyle = cert ? (theme==='Klasik'?'#fffaf1':'#ffffff') : tone
+      h = 1000
+    g.fillStyle = tone
     g.fillRect(0, 0, w, h)
     g.lineWidth = 5
-    g.strokeStyle = cert ? tone : '#ffffff55'
+    g.strokeStyle = '#ffffff55'
     g.strokeRect(30, 30, w - 60, h - 60)
     g.lineWidth = 2
     g.strokeStyle = '#eda743'
@@ -259,31 +240,6 @@ function Studio({ p }) {
       g.font = 'bold ' + size + 'px ' + face
       g.fillText(t, w / 2, y, 980)
     }
-    if (cert) {
-      text('S U M B E R   R E J E K I   T E C H     /     D E M O', 150, 25)
-      if(theme==='Modern'){
-        g.fillStyle=tone
-        g.fillRect(60,60,175,18); g.fillRect(965,762,175,18)
-      }
-      text('Sertifikat', 280, 96, tone, theme==='Klasik'?'Georgia':'Arial')
-      text('Diberikan kepada', 356, 26)
-      text(name || 'Nama penerima', 470, 70, tone, 'Georgia')
-      text('atas kontribusinya sebagai ' + type, 545, 29)
-      text(eventName, 621, 37)
-      text(id, 684, 23)
-      if(id!=='DRAF DEMO'){
-      const qr=QR(0,'M')
-      qr.addData(id)
-      qr.make()
-      const n=qr.getModuleCount()
-      const size=Math.floor(118/n)
-      g.fillStyle='#fff'
-      g.fillRect(973,585,154,154)
-      g.fillStyle='#061827'
-      for(let i=0;i<n;i++)for(let j=0;j<n;j++)if(qr.isDark(i,j))g.fillRect(1050-(n*size)/2+j*size,662-(n*size)/2+i*size,size,size)
-      }
-      text('CONTOH   •   TIDAK BERLAKU SEBAGAI DOKUMEN RESMI', 749, 19)
-    } else {
       if (image) {
         const photos=layout==='Triptych'?[image,...shots.filter(x=>x!==image)].slice(0,3):[image]
         const width=(1060-(photos.length-1)*12)/photos.length
@@ -305,12 +261,11 @@ function Studio({ p }) {
       }
       text(name || 'SRT Conference', 870, 51, 'white', 'Georgia')
       text('S U M B E R   R E J E K I   T E C H    /    D E M O', 924, 20, 'white')
-    }
-  }, [cert, name, type, tone, image, eventName, id, shots, layout, theme])
+  }, [name, tone, image, shots, layout, theme])
   function save() {
     const a = document.createElement('a')
     a.href = canvas.current.toDataURL()
-    a.download = 'SRT-Demo-' + p.slug + (cert?'-'+serial:'') + '.png'
+    a.download = 'SRT-Demo-' + p.slug + '.png'
     a.click()
     say('Unduhan PNG disiapkan untuk '+name+'.')
   }
@@ -318,30 +273,9 @@ function Studio({ p }) {
     <section className="dash">
       <span className="over">Studio demo</span>
       <h1>{p.name}</h1>
-      <p className="studioHelp">{cert?'Atur desain, lalu buat daftar penerima untuk menerbitkan dan memeriksa nomor contoh.':'Ambil foto atau pilih dari perangkat. Galeri menyimpan enam foto terakhir selama sesi ini.'}</p>
+      <p className="studioHelp">Ambil foto atau pilih dari perangkat. Galeri menyimpan enam foto terakhir selama sesi ini.</p>
       <div className="maker">
         <div>
-          {cert ? (
-            <>
-              <label>
-                Nama acara
-                <input maxLength="52" value={eventName} onChange={e=>eventTitle(e.target.value)}/>
-              </label>
-              <label>
-                Nama penerima
-                <input maxLength="50" value={name} onChange={(e) => person(e.target.value)} />
-              </label>
-              <label>
-                Peran
-                <select value={type} onChange={(e) => role(e.target.value)}>
-                  <option>Peserta</option>
-                  <option>Pembicara</option>
-                  <option>Panitia</option>
-                </select>
-              </label>
-            </>
-          ) : (
-            <>
               <label>
                 Pilih foto lokal
                 <input type="file" accept="image/png,image/jpeg,image/webp" onChange={file} />
@@ -363,11 +297,9 @@ function Studio({ p }) {
                 <input value={name} maxLength="45" onChange={(e) => person(e.target.value)} />
               </label>
               <small>Foto diproses di perangkat ini.</small>
-            </>
-          )}
           <label>
-            {cert?'Gaya desain':'Efek foto'}
-            <select value={theme} onChange={e=>setTheme(e.target.value)}>{(cert?['Klasik','Modern']:['Klasik','Monokrom','Hangat']).map(x=><option key={x}>{x}</option>)}</select>
+            Efek foto
+            <select value={theme} onChange={e=>setTheme(e.target.value)}>{(['Klasik','Monokrom','Hangat']).map(x=><option key={x}>{x}</option>)}</select>
           </label>
           <label>
             Warna bingkai
@@ -377,26 +309,15 @@ function Studio({ p }) {
               <option value="#733061">Anggrek</option>
             </select>
           </label>
-          <button className="btn" disabled={cert ? !name.trim()||!eventName.trim() : !image} onClick={save}>
+          <button className="btn" disabled={!image} onClick={save}>
             <Download />
             Unduh PNG
           </button>
-          {cert&&<><button className="under" disabled={!name.trim()||!eventName.trim()} onClick={()=>window.print()}>Cetak / simpan PDF</button>
-            <details className="roster" open><summary>Daftar penerima & verifikasi</summary>
-            <button className="under" onClick={()=>setBatch(name.trim())}>Gunakan nama di atas</button>
-            <label>Satu nama per baris · maksimal 25<textarea rows="4" value={batch} onChange={e=>setBatch(e.target.value)}/></label>
-            <button className="minor" onClick={generate}>Terbitkan daftar contoh</button>
-            {issued.length>0&&<>
-              <div className="studioTools">{issued.map(r=><button key={r.no} aria-pressed={r.no===serial} onClick={()=>loadRecipient(r)}>{r.no} · {r.name}</button>)}</div>
-              <label>Cek nomor dari QR<input value={lookup} placeholder="SRT-DEMO-001" onChange={e=>verify(e.target.value.toUpperCase().trim())}/></label>
-              {lookup&&<output>{issued.map(r=>'SRT-DEMO-'+r.no===lookup?r.name+' · '+r.type+' · '+r.event:'').find(Boolean)||'Nomor tidak ditemukan dalam daftar ini.'}</output>}
-            </>}
-            </details></>}
           {error&&<p role="alert">{error}</p>}
           <p role="status">{message}</p>
         </div>
-        <div className="previewFrame"><canvas aria-label="Pratinjau hasil" width="1200" height={cert ? 840 : 1000} ref={canvas} />
-        <p>{cert?(registered?'QR berisi nomor contoh. Verifikasi mengikuti daftar terakhir yang diterbitkan.':'Terbitkan daftar di bawah untuk membuat kode QR. Pratinjau ini masih berupa draf.'):'Pratinjau · Foto tetap di perangkat Anda.'}</p></div>
+        <div className="previewFrame"><canvas aria-label="Pratinjau hasil" width="1200" height={1000} ref={canvas} />
+        <p>Pratinjau · Foto tetap di perangkat Anda.</p></div>
       </div>
     </section>
   )

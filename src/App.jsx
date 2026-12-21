@@ -2,6 +2,7 @@ import { lazy, Suspense } from 'react'
 import { BrowserRouter, Routes, Route, Navigate, useParams } from 'react-router-dom'
 import { Shell, Home, Catalog, Product, Gallery, FAQ } from './Portal'
 import { groupInfo, lookup, detail } from './data/library'
+import Packages from './Packages'
 import About from './pages/About'
 import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
@@ -30,7 +31,10 @@ export default function App() {
       >
         <Routes>
           <Route path="/coba/:type/:slug" element={<Try />} />
+          <Route path="/coba/sistem/e-certificate" element={<Navigate to="/event-wedding" replace />} />
+          <Route path="/event-wedding/e-certificate" element={<Navigate to="/event-wedding" replace />} />
           <Route element={<Shell />}>
+            <Route path="paket" element={<Packages />} />
             <Route index element={<Home />} />
             {Object.keys(groupInfo).map((g) => (
               <Route key={g} path={g}>

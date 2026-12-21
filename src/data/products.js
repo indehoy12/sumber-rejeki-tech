@@ -266,61 +266,6 @@ export const productsData = [
     "security": "Data acara dan peserta dikelola penyelenggara. Pengaturan akses, penyimpanan, dan backup data dijelaskan dan disepakati saat konsultasi."
   },
   {
-    "slug": "e-certificate",
-    "category": "Event Engagement",
-    "status": "Available",
-    "estimate": null,
-    "screenshots": [],
-    "problem": "Membuat dan membagikan sertifikat satu per satu untuk banyak penerima memakan waktu dan rawan kesalahan data.",
-    "title": {
-      "id": "E-Certificate System",
-      "en": "E-Certificate System"
-    },
-    "short": {
-      "id": "Desain, terbitkan, dan bagikan sertifikat elektronik dengan verifikasi QR.",
-      "en": "Design, issue, and distribute e-certificates with QR verification."
-    },
-    "desc": {
-      "id": "Sistem pembuatan, desain, penerbitan, dan distribusi sertifikat elektronik secara otomatis untuk peserta kegiatan.",
-      "en": "A system for designing, issuing, and distributing electronic certificates automatically for event participants."
-    },
-    "benefits": [
-      "Menerbitkan banyak sertifikat sekaligus tanpa desain satu per satu.",
-      "Sertifikat dapat diterbitkan berdasarkan data kehadiran.",
-      "Keaslian sertifikat dapat diperiksa lewat QR Verification."
-    ],
-    "targets": [
-      "EO",
-      "Penyelenggara seminar",
-      "Lembaga pelatihan",
-      "Universitas",
-      "Perusahaan"
-    ],
-    "features": [
-      "Certificate Designer — membuat desain sertifikat.",
-      "Template sertifikat — menyediakan desain siap pakai.",
-      "Upload desain — mengunggah desain sendiri.",
-      "Pengaturan elemen — mengatur teks, logo, tanda tangan, dan ornamen.",
-      "Data penerima — mengelola daftar penerima sertifikat.",
-      "Penerbitan massal — menerbitkan banyak sertifikat sekaligus.",
-      "Penerbitan berdasarkan kehadiran — menerbitkan sertifikat berdasarkan data attendance.",
-      "Nomor sertifikat — membuat nomor unik.",
-      "Download PDF — mengunduh sertifikat.",
-      "QR Verification — memverifikasi keaslian sertifikat.",
-      "Distribusi sertifikat — menyediakan tautan unduhan.",
-      "Riwayat penerbitan — menyimpan riwayat sertifikat."
-    ],
-    "howItWorks": [
-      "Penyelenggara mendesain sertifikat dari template atau mengunggah desain sendiri.",
-      "Daftar penerima dimasukkan, atau diambil dari data kehadiran.",
-      "Sistem menerbitkan sertifikat massal dengan nomor unik dan QR Verification.",
-      "Peserta mengunduh sertifikat PDF lewat tautan yang dibagikan."
-    ],
-    "devices": "Dirancang responsif untuk HP, tablet, dan laptop. Spesifikasi perangkat final dikonfirmasi saat konsultasi.",
-    "internet": "Membutuhkan koneksi internet yang stabil di lokasi acara untuk mengakses dan menyimpan data.",
-    "security": "Data acara dan peserta dikelola penyelenggara. Pengaturan akses, penyimpanan, dan backup data dijelaskan dan disepakati saat konsultasi."
-  },
-  {
     "slug": "invitation-rsvp",
     "category": "Event Engagement",
     "status": "Available",
