@@ -17,7 +17,7 @@ service cloud.firestore {
         && teks(d.org,0,140) && teks(d.need,10,2200)
         && teks(d.reach,6,160)
         && (d.reach.matches('^[^ @]+@[^ @]+[.][^ @]+$') || d.reach.matches('^[+]?[0-9]{8,16}$'))
-        && teks(d.service,1,70) && d.service.matches('^[a-z0-9-]+$')
+        && teks(d['service'],1,70) && d['service'].matches('^[a-z0-9-]+$')
         && teks(d.mode,0,48);
     }
     match /inbox/{id} {
