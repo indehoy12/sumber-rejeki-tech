@@ -1,0 +1,62 @@
+[
+  [
+    "01",
+    "Profil & Katalog",
+    "Pelanggan masih minta|foto satu per satu?",
+    "Satukan cerita usaha, pilihan produk dan permintaan penawaran.",
+    "Banyak varian sering membuat percakapan menumpuk. Dengan katalog digital, pembeli bisa melihat produk, memilih varian, lalu merangkum permintaan sebelum menghubungi toko. Coba alur Senja Kopi di Galeri Demo. Kirim kata KATALOG untuk mendiskusikan produk usahamu.",
+    "#KatalogProduk #UMKMPekalongan #JasaWebsite #BatikPekalongan",
+    "product-catalog",
+    "Pilih satu varian, tambah jumlah dan tunjukkan ringkasan permintaan."
+  ],
+  [
+    "03",
+    "Promosi & Reservasi",
+    "Jam sama,|studio berbeda.",
+    "Pisahkan kalender setiap ruang dan biarkan pelanggan memilih jadwal.",
+    "Studio Utama sudah dipesan pukul sembilan. Apakah Studio Taman masih bisa menerima pelanggan? Tunjukkan jadwal per ruang agar tim dapat mengelolanya terpisah. Kirim kata JADWAL dan jumlah ruang yang kamu kelola.",
+    "#BookingOnline #StudioFoto #WebsiteBisnis #Pekalongan",
+    "booking",
+    "Perlihatkan pemilihan ruang, jam serta bukti reservasi. Jelaskan bahwa fitur multikalender disiapkan di versi klien."
+  ],
+  [
+    "05",
+    "Undangan & Buku Tamu",
+    "Berapa tamu yang|akan datang?",
+    "Kumpulkan RSVP sebelum resepsi. Simpan ucapan saat tamu tiba.",
+    "Satu undangan bisa mewakili beberapa tamu. Catat konfirmasi hadir dan jumlah pendamping, lalu siapkan buku tamu digital untuk hari resepsi. Diskusikan tanggal dan perkiraan undangan lewat pesan dengan kata RSVP.",
+    "#WeddingOrganizer #UndanganDigital #PernikahanPekalongan #RSVP",
+    "invitation-rsvp",
+    "Tampilkan nama contoh, konfirmasi hadir, lalu pindah ke contoh buku tamu untuk menulis ucapan."
+  ],
+  [
+    "07",
+    "Registrasi & Kendali Acara",
+    "Saat pintu dibuka,|siapa sudah hadir?",
+    "Periksa tiket QR, pantau susunan acara dan bagi tugas kru.",
+    "Coba alur dari meja pendaftaran sampai pintu masuk. Panitia bisa memeriksa QR dan mencari peserta secara manual bila dibutuhkan. Kirim kata CHECKIN bersama perkiraan peserta dan jumlah pintu masuk untuk membahas alur acaramu.",
+    "#EventOrganizer #RegistrasiEvent #CheckInQR #Seminar",
+    "event-registration",
+    "Perlihatkan kartu contoh, proses check-in dan laporan kehadiran. Gunakan data fiktif."
+  ],
+  [
+    "10",
+    "Tiket & Photobooth",
+    "Datang bawa tiket,|pulang bawa foto.",
+    "Siapkan tiket QR untuk pintu masuk dan area foto untuk pengunjung.",
+    "Tiket digital membantu petugas memeriksa akses. Di area foto, pengunjung bisa memilih bingkai acara dan menyimpan hasilnya. Ingin membahas dua titik layanan ini untuk festivalmu? Kirim kata FESTIVAL.",
+    "#FestivalMusik #PhotoboothDigital #TiketDigital #EventPekalongan",
+    "event-photobooth",
+    "Tampilkan tiket fiktif, beralih ke booth, pilih bingkai dan tunjukkan file foto."
+  ],
+  [
+    "12",
+    "Game Booth",
+    "Bisa berhenti tepat|di detik ke-10?",
+    "Ajak pengunjung mencoba satu ronde Stop The Timer di booth.",
+    "Satu tombol, satu target. Tekan STOP sedekat mungkin dengan detik ke-10. Coba gamenya di Galeri Demo, lalu ajak temanmu membandingkan hasil. Untuk acara atau pameran, kirim kata BOOTH beserta jenis layar yang tersedia.",
+    "#GameInteraktif #BrandActivation #BoothPameran #EventOrganizer",
+    "stop-the-timer",
+    "Rekam target, hitung mundur, tombol STOP dan selisih waktu. Gunakan satu pengambilan tanpa memotong timer."
+  ]
+]

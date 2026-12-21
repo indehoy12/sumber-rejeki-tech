@@ -1,5 +1,7 @@
 # Sumber Rejeki Tech
 
+> Untuk setup admin, buka SETUP-FIREBASE.html di browser dan ikuti delapan langkah. Lihat PANDUAN-ADMIN.md untuk 15 modul. Semua data admin tetap privat. Untuk uji lokal sebelum konfigurasi, gunakan npm ci lalu npm run latihan.
+
 Situs pemasaran dan galeri interaktif untuk tiga kelompok layanan. Semua demo dibuka melalui alamat internal. Pengunjung dapat mencoba alur dan menghubungi SRT dengan pilihan produk yang sudah terisi.
 
 ## Cek cepat setelah ekstrak
@@ -55,6 +57,7 @@ Gunakan server Vite agar rute dan modul JavaScript terbaca dengan benar. Membuka
 | `/portfolio` | Galeri 38 demo dan bagian proyek klien bila diisi di sumber |
 | `/paket` | Enam paket yang terhubung ke formulir konsultasi dan draf WhatsApp |
 | `/contact` | Konsultasi melalui WhatsApp dan formulir jika dikonfigurasi |
+| `/admin` | Administrasi khusus pemilik. Tidak tampil pada menu publik atau sitemap |
 | `/about`, `/faq`, `/terms`, `/privacy` | Informasi perusahaan dan layanan |
 
 Lima demo dari arsip asli berada di `modules/`. Registrasi QR, buku tamu digital dan tanda tangan, dashboard acara, undangan RSVP, serta tiket memiliki halaman mandiri pada domain yang sama. Navigasi internal demo menggunakan tanda pagar. Tombol **Panduan** berisi petunjuk dan **Atur ulang** mengembalikan data contoh. Data disimpan per sesi tab.
@@ -81,11 +84,11 @@ Skor, status penukaran dan stok pada demo hanya untuk sesi permainan tersebut. Q
 4. Di anggaran, catat satu pos pemasukan dan satu pengeluaran. Saldo kas adalah pemasukan aktual dikurangi biaya aktual. Pada vendor, ubah nilai pembayaran untuk mencoba cicilan. Di papan tugas, pilih judul untuk mengedit rincian dan memeriksa aktivitas.
 5. Di photobooth, gunakan foto contoh atau file lokal. Kamera membutuhkan izin dan HTTPS atau localhost. Pilih kolase untuk menggabungkan hingga tiga foto. Coba Unduh PNG, kemudian hapus galeri. Kamera fisik dan hasil cetak perlu diperiksa pada perangkat tujuan.
 
-## Pengaturan tanpa server
+## Konfigurasi website dan administrasi
 
-- Tidak ada panel admin, login, SQL, atau koneksi ke Supabase. Sumber katalog, FAQ tambahan dan portofolio contoh ada di `src/data/library.js`. Jalankan build baru untuk memublikasikan perubahan.
+- Dashboard privat /admin memakai Google Login, Firestore dan App Check. Situs publik memakai data statis. Edit katalog melalui ekspor publik di dashboard atau langsung di src/data.
 - Tombol konsultasi membuka draf WhatsApp. Periksa nomor tujuan dan alamat email di `src/config/site.js`. Bila perlu, salin `.env.example` menjadi `.env.local` lalu sesuaikan sebelum menjalankan build. Semua variabel `VITE_` terbaca publik. Jangan memasukkan kredensial pribadi.
-- Empat pengaturan publik dari versi lama ada di `.env`. Jika kolom Web3Forms dikosongkan dan proyek dibangun ulang, formulir menyiapkan pesan WhatsApp. Untuk build via Git, atur kembali variabel publik di hosting karena `.env` tidak masuk Git. Demo yang menampilkan layar operator berjalan sebagai simulasi lokal, tanpa akun dan tanpa penyimpanan data pengunjung ke server SRT.
+- Formulir website menggunakan Firebase jika public/srt-firebase.json telah diisi. Tanpa konfigurasi, kontak tersedia melalui WhatsApp. Panduan dan aturan Firebase disertakan di akar proyek.
 - Atur waktu pergantian foto melalui `INTERVAL_MS` di `src/hooks/useShowcase.js`. Nilai awal 6000 milidetik. Skeleton mengikuti proses muat tanpa waktu tunggu buatan.
 - Untuk mengganti situs lama, simpan cadangan dan gunakan folder proyek baru. Unggah seluruh hasil build sebagai satu versi agar berkas aplikasi lama tidak tertinggal. Jangan unggah ZIP sumber sebagai situs publik.
 
@@ -99,7 +102,7 @@ npm run preview
 ```
 
 - **Uji hasil build** dengan URL yang dicetak perintah preview, umumnya `http://localhost:4173/`. Cek tautan langsung, muat ulang, dan tombol kembali pada satu demo tiap kategori.
-- **Upload manual** — Unggah isi folder `dist/` sesudah build berhasil, dengan `index.html` pada tingkat teratas. Gunakan alamat pratinjau sebelum mengganti domain aktif. Folder `dist` bawaan memakai WhatsApp dan konfigurasi formulir publik dari proyek asal. Untuk alur Workers yang ada, konfigurasi aset di `wrangler.jsonc` menunjuk ke `./dist`.
+- **Upload manual** — Unggah isi folder `dist/` sesudah build berhasil, dengan `index.html` pada tingkat teratas. Gunakan alamat pratinjau sebelum mengganti domain aktif. Folder `dist` bawaan memakai WhatsApp hingga konfigurasi Firebase dan izin akses selesai. Untuk alur Workers yang ada, konfigurasi aset di `wrangler.jsonc` menunjuk ke `./dist`.
 - **Integrasi Git** — Gunakan direktori yang berisi `package.json` sebagai root, `npm run build` sebagai perintah build dan `dist` sebagai output. Atur Node 22.12+ atau 24 dan variabel publik saat build. Jangan mengunggah `node_modules`, `.env.local` atau arsip proyek ke folder publik.
 - **Domain** — Sesuaikan `VITE_SITE_URL` apabila memakai domain berbeda. Pratinjau dapat dijalankan di alamat lain. Alamat kanonis dan sitemap memakai domain utama.
 - Pertahankan folder `brand`, `games`, `demo`, `arcade` dan `previews`. Tidak diperlukan server demo Netlify. Peta rute lama ada di `public/_redirects` dan `src/App.jsx`.

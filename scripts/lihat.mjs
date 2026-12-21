@@ -15,7 +15,7 @@ const types = {'.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-
   '.svg':'image/svg+xml','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png',
   '.webp':'image/webp','.ico':'image/x-icon','.webmanifest':'application/manifest+json',
   '.woff':'font/woff','.woff2':'font/woff2','.ttf':'font/ttf','.mp4':'video/mp4',
-  '.mp3':'audio/mpeg','.txt':'text/plain; charset=utf-8','.xml':'application/xml','.json':'application/json'}
+  '.mp3':'audio/mpeg','.json':'application/json','.txt':'text/plain; charset=utf-8','.xml':'application/xml'}
 const aliases = {'/products/event-game':'/games','/products':'/event-wedding',
   '/website-development':'/website','/custom-software-development':'/website/custom-app',
   '/solutions':'/','/demo':'/portfolio'}

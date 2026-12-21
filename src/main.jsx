@@ -6,7 +6,7 @@ import { LanguageProvider } from './contexts/LanguageContext.jsx'
 import { initAnalytics } from './analytics.js'
 
 document.querySelectorAll('[data-srt]').forEach((el) => el.remove())
-initAnalytics()
+if (!/^\/admin(?:\/|$)/.test(location.pathname)) initAnalytics()
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

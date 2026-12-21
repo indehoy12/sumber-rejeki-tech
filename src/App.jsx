@@ -7,6 +7,7 @@ import About from './pages/About'
 import Privacy from './pages/Privacy'
 import Terms from './pages/Terms'
 import NotFound from './pages/NotFound'
+const Admin = lazy(() => import('./admin/Admin'))
 const Try = lazy(() => import('./Try'))
 const Contact = lazy(() => import('./Consult'))
 function Old() {
@@ -30,6 +31,7 @@ export default function App() {
         }
       >
         <Routes>
+          <Route path="/admin/*" element={<Admin />} />
           <Route path="/coba/:type/:slug" element={<Try />} />
           <Route path="/coba/sistem/e-certificate" element={<Navigate to="/event-wedding" replace />} />
           <Route path="/event-wedding/e-certificate" element={<Navigate to="/event-wedding" replace />} />

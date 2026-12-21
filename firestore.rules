@@ -1,0 +1,35 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function pemilik() {
+      return request.auth != null
+        && request.auth.uid == '5C1Ni9QN2cMbnG93DXKw8SyqAaf2'
+        && request.auth.token.firebase.sign_in_provider == 'password';
+    }
+    function teks(v, min, max) {
+      return v is string && v.size() >= min && v.size() <= max;
+    }
+    function masukanValid(d) {
+      return d.keys().hasOnly(['kind','v','stamp','name','org','reach','need','service','mode','status','source'])
+        && d.kind == 'lead' && d.v == 1 && d.status == 'Baru' && d.source == 'Website'
+        && d.stamp == request.time
+        && teks(d.name,2,100) && d.name.matches('.*[^ ].*')
+        && teks(d.org,0,140) && teks(d.need,10,2200)
+        && teks(d.reach,6,160)
+        && (d.reach.matches('^[^ @]+@[^ @]+[.][^ @]+$') || d.reach.matches('^[+]?[0-9]{8,16}$'))
+        && teks(d.service,1,70) && d.service.matches('^[a-z0-9-]+$')
+        && teks(d.mode,0,48);
+    }
+    match /inbox/{id} {
+      allow create: if pemilik() || (id.matches('^[a-zA-Z0-9_-]{16,64}$') && masukanValid(request.resource.data));
+      allow read, update, delete: if pemilik();
+    }
+    match /records/{id} {
+      allow read, write: if pemilik();
+    }
+    match /journal/{id} {
+      allow read, create: if pemilik();
+    }
+    match /{rest=**} { allow read, write: if false; }
+  }
+}

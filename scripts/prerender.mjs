@@ -7,6 +7,7 @@ const tpl = readFileSync('dist/index.html', 'utf8')
 const general =
   'Coba contoh website, sistem event dan wedding, serta 15 game interaktif dari Sumber Rejeki Tech.'
 const pages = [
+  ['/admin', 'Ruang kerja privat', 'Masuk untuk melanjutkan.', true],
   ['/', 'Jasa Website, Sistem Event & Wedding, Game Interaktif', general],
   ...Object.entries(groupInfo).map(([g, v]) => ['/' + g, v[1], v[2]]),
   ...inventory.map((p) => [detail(p), p.name, p.desc]),

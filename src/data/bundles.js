@@ -1,3 +1,5 @@
+import edits from './publik.json' with {type:'json'}
+import { lookup } from './library.js'
 export const bundles = [
   [
     "usaha",
@@ -93,3 +95,9 @@ export const bundles = [
   ]
 ]
 .map(([slug,name,en,audience,audienceEn,desc,descEn,items,prepare,prepareEn])=>({slug,name,en,audience,audienceEn,desc,descEn,items,prepare,prepareEn}))
+
+for(const b of bundles){
+ const edit=edits['paket-'+b.slug]
+ if(edit)for(const key of ['name','desc','prepare','items','disabled']) if(edit[key])b[key]=edit[key]
+}
+export const available=bundles.filter(b=>!b.disabled && b.items.every(slug=>lookup(slug)&&!lookup(slug).disabled))

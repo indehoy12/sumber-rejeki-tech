@@ -30,3 +30,13 @@ dist-ssr
 
 # Keluaran otomatis lima demo dari modules/
 public/demo/event/
+
+# File internal
+.firebase/
+firebase-debug*.log
+firestore-debug*.log
+*firebase-adminsdk*.json
+service-account*.json
+SRT-Privat-*.json
+SRT-Cadangan-*.json
+REFERENSI-MITRA.json

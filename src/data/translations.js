@@ -86,7 +86,7 @@ export const translations = {
         {
           "h": "3. Third-party services",
           "p": [
-            "WhatsApp opens a draft. Sending it is subject to WhatsApp policies. When enabled, website forms are processed by Web3Forms."
+            "WhatsApp opens a draft. Sending it is subject to WhatsApp policies. When enabled, contact requests are stored in Google Firebase for follow-up. Google App Check and reCAPTCHA help detect abuse."
           ]
         },
         {
@@ -248,7 +248,7 @@ export const translations = {
         {
           "h": "3. Layanan pihak ketiga",
           "p": [
-            "Tombol WhatsApp membuka draf. Pengiriman mengikuti kebijakan WhatsApp. Bila formulir website diaktifkan, pesan diproses melalui Web3Forms."
+            "Tombol WhatsApp membuka draf. Pengiriman mengikuti kebijakan WhatsApp. Jika formulir aktif, data konsultasi disimpan di Google Firebase untuk ditindaklanjuti oleh pemilik. App Check dan reCAPTCHA dari Google membantu mencegah penyalahgunaan."
           ]
         },
         {

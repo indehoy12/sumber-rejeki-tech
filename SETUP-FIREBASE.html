@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="utf-8" />
+    <title>Menyiapkan Firebase Spark · Sumber Rejeki Tech</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'; object-src 'none'" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: #f3f6fa;
+        color: #182847;
+        margin: 0;
+        font:
+          16px/1.65 system-ui,
+          sans-serif;
+      }
+      main {
+        max-width: 850px;
+        margin: 0 auto;
+        padding: 24px 16px 70px;
+      }
+      header,
+      section {
+        padding: clamp(18px, 4vw, 36px);
+        border-radius: 15px;
+        border: 1px solid #d9e2ee;
+        background: white;
+        margin-bottom: 16px;
+      }
+      header {
+        background: #112857;
+        color: white;
+      }
+      header small,
+      b {
+        font-weight: 700;
+      }
+      header small {
+        letter-spacing: 0.14em;
+        color: #ffad77;
+      }
+      h1 {
+        font-size: clamp(26px, 4.8vw, 40px);
+        margin: 14px 0;
+        line-height: 1.14;
+      }
+      h2 {
+        font-size: 21px;
+        letter-spacing: -0.03em;
+        margin: 0 0 15px;
+      }
+      h2 em {
+        color: #b44611;
+        font-style: normal;
+        margin-right: 12px;
+      }
+      a {
+        color: #174786;
+      }
+      header a {
+        color: white;
+      }
+      p {
+        margin: 10px 0;
+      }
+      ol,
+      ul {
+        margin: 0;
+        padding-left: 23px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      code,
+      pre {
+        font:
+          14px/1.5 ui-monospace,
+          Consolas,
+          monospace;
+        background: #eaf0f7;
+        padding: 3px 5px;
+        border-radius: 5px;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+      }
+      pre {
+        padding: 14px;
+      }
+      .note {
+        background: #fff3e6;
+        border-left: 4px solid #fc822e;
+        padding: 12px 16px;
+        font-size: 15px;
+        color: #662f0c;
+      }
+      label {
+        display: block;
+        margin-bottom: 12px;
+        font-size: 14px;
+        font-weight: 600;
+      }
+      input,
+      textarea {
+        display: block;
+        width: 100%;
+        font:
+          15px ui-monospace,
+          monospace;
+        margin: 3px 0;
+        padding: 10px;
+        border-radius: 7px;
+        border: 1px solid #b4c4dd;
+      }
+      textarea {
+        height: 156px;
+      }
+      button {
+        font: 600 15px system-ui;
+        background: #142d5b;
+        color: white;
+        border: 0;
+        border-radius: 8px;
+        padding: 12px 15px;
+        margin: 4px 5px 4px 0;
+        cursor: pointer;
+      }
+      button.alt {
+        background: #e2eaf6;
+        color: #13264a;
+      }
+      output {
+        display: block;
+        color: #993e0f;
+        font-weight: 600;
+      }
+      summary {
+        cursor: pointer;
+        color: #184b8b;
+        font-weight: 600;
+      }
+      a,
+      li {
+        overflow-wrap: anywhere;
+      }
+      @media print {
+        body {
+          background: white;
+          font-size: 10pt;
+        }
+        header {
+          background: white;
+          color: #14315f;
+        }
+        button,
+        textarea,
+        output,
+        #configBox,
+        label,
+        header small {
+          display: none;
+        }
+        header,
+        section {
+          border: 0;
+          padding: 10px;
+        }
+        h2 {
+          break-after: avoid;
+        }
+        li {
+          break-inside: avoid;
+        }
+        a {
+          color: inherit;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <small>SUMBER REJEKI TECH · PEMILIK</small>
+        <h1>Aktifkan ruang kerja dan formulir konsultasi</h1>
+        <p>Firebase Spark · Email/Password · Cloud Firestore · App Check</p>
+        <p>Proyek sumberrejekitech-bb224 · Aplikasi srtweb</p>
+      </header>
+      <section>
+        <h2><em>01</em> Amankan akun admin</h2>
+        <div class="note">
+          <b
+            >Ganti kata sandi yang pernah terlihat di layar sebelum memberi
+            akses data.</b
+          >
+          Gunakan reset kata sandi untuk akun lama. Jangan ketik kata sandi di
+          alat ini.
+        </div>
+        <ol>
+          <li>
+            Buka
+            <a
+              href="https://console.firebase.google.com/project/sumberrejekitech-bb224/authentication/users"
+              target="_blank"
+              rel="noreferrer"
+              >Authentication → Users</a
+            >. Gunakan menu akun admin untuk mengirim reset ke kotak masuk
+            milikmu. Selesaikan reset. Pastikan UID akun cocok dengan langkah
+            04. Jika harus membuat akun baru, pakai UID baru di langkah 04.
+          </li>
+          <li>
+            Periksa Authentication → Sign-in method → <b>Email/Password</b>.
+            Aktifkan metode email dan kata sandi. Dalam Settings → Authorized
+            domains, periksa <code>sumberrejekitech.web.id</code>.
+          </li>
+          <li>
+            Gunakan Firestore <code>(default)</code> yang sudah ada. Biarkan
+            akses terkunci sampai langkah 04. Koleksi akan dibuat saat data
+            pertama disimpan.
+          </li>
+        </ol>
+        <p>
+          Panduan ini menggantikan instruksi login Google pada paket sebelumnya.
+          Gunakan alat ini di komputer sendiri. Alat membuat dua file secara
+          lokal dan tidak menerbitkan perubahan apa pun.
+        </p>
+      </section>
+      <section>
+        <h2><em>02</em> Aktifkan App Check</h2>
+        <ol>
+          <li>
+            Buka
+            <a
+              href="https://console.cloud.google.com/security/recaptcha"
+              target="_blank"
+              rel="noreferrer"
+              >Google Cloud reCAPTCHA / Fraud Defense</a
+            >. Pastikan proyek yang dipilih sama. Aktifkan API reCAPTCHA
+            Enterprise jika diperlukan. Buat kunci baru bertipe Web dan berbasis
+            skor, tanpa checkbox challenge.
+          </li>
+          <li>
+            Daftarkan <code>sumberrejekitech.web.id</code> dan nama host uji
+            milikmu bila dipakai. Pertahankan verifikasi domain. Jangan
+            menambahkan localhost ke kunci produksi atau menggunakan domain
+            bersama seperti pages.dev tanpa subdomain spesifik.
+          </li>
+          <li>
+            Salin <b>site key publik</b>. Di
+            <a
+              href="https://console.firebase.google.com/project/sumberrejekitech-bb224/appcheck"
+              target="_blank"
+              rel="noreferrer"
+              >Firebase Console → App Check</a
+            >
+            → Apps, pilih aplikasi srtweb, lalu Register dengan provider
+            <b>reCAPTCHA Enterprise</b>. Masukkan site key yang sama. Simpan
+            pengaturan.
+          </li>
+          <li>
+            Di App Check → APIs, aktifkan
+            <b>Enforce untuk Cloud Firestore</b> sebelum membuka akses kirim
+            publik pada langkah 04. Periksa metrik permintaan terverifikasi
+            setelah tes. Jika verifikasi bermasalah, cek domain, provider, dan
+            site key. Jangan melonggarkan aturan database.
+          </li>
+        </ol>
+        <p>
+          App Check mengurangi risiko penyalahgunaan dan tidak menghilangkan
+          seluruh spam. Kuota penilaian reCAPTCHA berbeda dari kuota Firestore.
+          Pantau keduanya. Gunakan latihan lokal untuk pengujian tanpa kunci
+          produksi.
+        </p>
+      </section>
+
+      <section>
+        <h2><em>03</em> Isi satu kunci yang masih kosong</h2>
+        <p>
+          Cocokkan nilai di bawah dengan
+          <a
+            href="https://console.firebase.google.com/project/sumberrejekitech-bb224/settings/general"
+            target="_blank"
+            rel="noreferrer"
+            >Project settings → General → Your apps → srtweb → Config</a
+          >. Salin <b>site key publik reCAPTCHA Enterprise</b> dari langkah 02
+          ke kolom terakhir. Jika kamu sudah mengisinya langsung di
+          <code>public/srt-firebase.json</code>, lewati unduhan ini.
+        </p>
+        <div class="note">
+          Hanya konfigurasi aplikasi Web yang boleh dimasukkan. Jangan pernah
+          memasukkan sandi, private key, token akses, secret key, berkas service
+          account atau data keuangan.
+        </div>
+        <form id="settings" autocomplete="off">
+          <div id="configBox"></div>
+          <button type="submit">Unduh srt-firebase.json</button>
+          <output id="confStatus"></output>
+        </form>
+        <p>
+          Ganti file <code>public/srt-firebase.json</code> dalam proyek dengan
+          hasil unduhan. Periksa agar namanya tepat, tanpa tambahan (1) atau
+          ekstensi ganda.
+        </p>
+
+        <p>
+          File ini bersifat publik. Website tidak menjalankan Analytics atau
+          Cloud Storage. Sampai site key diisi, admin terkunci dan konsultasi
+          tetap tersedia melalui WhatsApp.
+        </p>
+      </section>
+      <section>
+        <h2><em>04</em> Terbitkan aturan akses</h2>
+        <p>
+          UID di bawah sudah diisi. Jika sesuai Authentication → Users, langsung
+          gunakan file <code>firestore.rules</code> yang diterima. Jika UID
+          berubah, perbarui di sini lalu unduh ulang file aturan ke folder yang
+          berisi <code>package.json</code>.
+        </p>
+        <label
+          >UID pemilik di Firebase Authentication<input
+            id="uid"
+            value="5C1Ni9QN2cMbnG93DXKw8SyqAaf2"
+            autocomplete="off"
+            maxlength="128"
+        /></label>
+        <button id="rulesDownload">Unduh firestore.rules</button
+        ><button class="alt" id="rulesCopy">Salin aturan</button>
+        <output id="ruleStatus"></output>
+        <details>
+          <summary>Lihat isi aturan</summary>
+          <textarea id="rulesView" readonly></textarea>
+        </details>
+
+        <ol>
+          <li>
+            Pastikan kata sandi telah diganti dan App Check untuk Cloud
+            Firestore sudah <b>Enforced</b>.
+          </li>
+          <li>
+            Di
+            <a
+              href="https://console.firebase.google.com/project/sumberrejekitech-bb224/firestore/databases/-default-/rules"
+              target="_blank"
+              rel="noreferrer"
+              >Firestore Database → Rules</a
+            >, periksa proyek dan database. Untuk database khusus SRT ini,
+            tempel seluruh isi aturan lalu klik <b>Publish</b>. Push Git tidak
+            menerbitkan aturan Firestore. Jika ada aplikasi lain yang memakai
+            database ini, tinjau aturan mereka sebelum mengganti isinya.
+          </li>
+          <li>
+            Akses data privat diperiksa melalui UID dan metode login email/kata
+            sandi. Hanya admin tersebut yang dapat membaca data. Pengunjung bisa
+            membuat konsultasi yang valid di <code>inbox</code> tanpa login.
+            Harga dan biaya tetap berada di data internal.
+          </li>
+        </ol>
+      </section>
+      <section>
+        <h2><em>05</em> Bangun dari sumber terbaru</h2>
+        <p>
+          Timpa file yang sesuai di proyek sebelumnya. Buka Terminal VS Code di
+          folder <code>sumber-rejeki-tech</code> yang berisi package.json. Jika
+          belum ada node_modules, jalankan <code>npm ci</code> terlebih dahulu
+          dengan Node.js 24.
+        </p>
+        <pre>
+npm test
+npm run build
+npm run verify</pre
+        >
+        <p>
+          Gunakan alur Git dan Cloudflare sebelumnya. Untuk unggahan manual,
+          gunakan isi <code>dist</code> sesudah build baru. Jangan unggah folder
+          sumber sebagai website. SDK Firebase dimuat oleh aplikasi saat
+          diperlukan.
+        </p>
+        <p>
+          Untuk mencoba tanpa Firebase, jalankan
+          <code>npm run latihan</code> dan buka <code>/admin</code> di alamat
+          lokal yang muncul. Gunakan data fiktif. Uji App Check di domain HTTPS
+          yang terdaftar.
+        </p>
+      </section>
+      <section>
+        <h2><em>06</em> Uji hasilnya</h2>
+        <ol>
+          <li>
+            Di jendela privat, buka
+            <a
+              href="https://sumberrejekitech.web.id/admin"
+              target="_blank"
+              rel="noreferrer"
+              >/admin</a
+            >. Pastikan data bisnis tidak muncul sebelum login. Masuk dengan
+            email admin dan kata sandi baru. Periksa 15 menu. Setelah keluar,
+            muat ulang dan pastikan halaman masuk tampil.
+          </li>
+          <li>
+            Di /contact pilih salah satu paket. Gunakan nama dan kontak uji.
+            Pilih Formulir website, isi kebutuhan minimal 10 karakter dan klik
+            Kirim konsultasi. Pastikan muncul konfirmasi, satu dokumen baru di
+            inbox dan satu baris berstatus Baru di Konsultasi admin. Tombol
+            WhatsApp hanya membuka draf.
+          </li>
+          <li>
+            Klik Jadikan proyek. Periksa Klien, Proyek dan SOP. Di mode latihan,
+            buat invoice fiktif lalu catat sebagian pembayaran. Pastikan jumlah
+            masuk di Keuangan sesuai jumlah yang diterima, bukan total tagihan.
+            Unduh PDF serta Excel. Gunakan mode latihan atau proyek uji terpisah
+            untuk percobaan transaksi.
+          </li>
+          <li>
+            Periksa melalui HP dan laptop. Pastikan halaman galeri dan game
+            berjalan tanpa login. Periksa penggunaan melalui Firestore Database
+            → Usage dan halaman App Check.
+          </li>
+          <li>
+            Di Pengaturan, isi profil untuk dokumen. Bila sudah memiliki catatan
+            HTML lama, pilih Panduan → Cadangkan JSON di aplikasi lama, lalu
+            Pengaturan → Impor JSON pada admin. Periksa hasil. Ulangi impor
+            hanya untuk ID yang belum ada.
+          </li>
+        </ol>
+        <p class="note">
+          Untuk tes invoice gunakan mode latihan jika tidak ingin menyimpan
+          jejak transaksi percobaan. Riwayat pembayaran dan dokumen final
+          dipertahankan. Isian dokumen lama yang belum diunduh memang tidak
+          disimpan oleh aplikasi lama.
+        </p>
+      </section>
+      <section>
+        <h2>Jika ada kendala</h2>
+        <ul>
+          <li>
+            <b>Admin terkunci atau hanya WhatsApp tersedia.</b> Buka
+            /srt-firebase.json pada domain tujuan. Pastikan file JSON publik
+            yang benar muncul, kemudian periksa keluaran build dan muat ulang.
+          </li>
+
+          <li>
+            <b>Login gagal.</b> Periksa Email/Password, email dan kata sandi
+            baru, kecocokan apiKey dari Config, dan koneksi ke www.gstatic.com.
+          </li>
+          <li>
+            <b>Akses ditolak.</b> Cocokkan UID, aturan yang telah diterbitkan,
+            status App Check, site key dan domain. Jangan membuka akses baca
+            publik.
+          </li>
+          <li>
+            <b>Formulir belum terkonfirmasi.</b> Periksa inbox sebelum mencoba
+            ulang, lalu lihat metrik penolakan App Check, kuota dan koneksi.
+            Pengunjung bisa beralih ke WhatsApp.
+          </li>
+          <li>
+            <b>File tidak ada di HP.</b> Isi lampiran menggunakan IndexedDB di
+            browser asal. Simpan berkas asli di folder terlindungi. Cadangan
+            JSON memuat data privat tanpa enkripsi, termasuk dokumen dan nilai
+            transaksi, tetapi tidak memuat isi lampiran atau jurnal.
+          </li>
+          <li>
+            <b>Nama atau paket baru belum muncul.</b> Gunakan Produk & paket →
+            Ekspor publik, periksa isi publik.json, ganti src/data/publik.json
+            lalu build dan terbitkan lagi. Tidak ada pembacaan Firestore untuk
+            tampilan katalog.
+          </li>
+        </ul>
+        <p>
+          Dokumentasi resmi ·
+          <a href="https://firebase.google.com/docs/web/setup">Aplikasi Web</a>
+          ·
+          <a href="https://firebase.google.com/docs/auth/web/password-auth"
+            >Email/Password</a
+          >
+          ·
+          <a
+            href="https://firebase.google.com/docs/app-check/web/recaptcha-enterprise-provider"
+            >App Check</a
+          >
+          ·
+          <a
+            href="https://firebase.google.com/docs/app-check/enable-enforcement"
+            >Enforcement</a
+          >
+          ·
+          <a
+            href="https://firebase.google.com/docs/firestore/security/get-started"
+            >Rules</a
+          >
+          ·
+          <a href="https://firebase.google.com/docs/firestore/pricing">Kuota</a>
+        </p>
+      </section>
+    </main>
+    <script>
+      const rules =
+        "rules_version = '2';\nservice cloud.firestore {\n  match /databases/{database}/documents {\n    function pemilik() {\n      return request.auth != null\n        && request.auth.uid == 'GANTI_DENGAN_UID_PEMILIK'\n        && request.auth.token.firebase.sign_in_provider == 'password';\n    }\n    function teks(v, min, max) {\n      return v is string && v.size() >= min && v.size() <= max;\n    }\n    function masukanValid(d) {\n      return d.keys().hasOnly(['kind','v','stamp','name','org','reach','need','service','mode','status','source'])\n        && d.kind == 'lead' && d.v == 1 && d.status == 'Baru' && d.source == 'Website'\n        && d.stamp == request.time\n        && teks(d.name,2,100) && d.name.matches('.*[^ ].*')\n        && teks(d.org,0,140) && teks(d.need,10,2200)\n        && teks(d.reach,6,160)\n        && (d.reach.matches('^[^ @]+@[^ @]+[.][^ @]+$') || d.reach.matches('^[+]?[0-9]{8,16}$'))\n        && teks(d.service,1,70) && d.service.matches('^[a-z0-9-]+$')\n        && teks(d.mode,0,48);\n    }\n    match /inbox/{id} {\n      allow create: if pemilik() || (id.matches('^[a-zA-Z0-9_-]{16,64}$') && masukanValid(request.resource.data));\n      allow read, update, delete: if pemilik();\n    }\n    match /records/{id} {\n      allow read, write: if pemilik();\n    }\n    match /journal/{id} {\n      allow read, create: if pemilik();\n    }\n    match /{rest=**} { allow read, write: if false; }\n  }\n}\n";
+      const defaults = {
+        apiKey: "AIzaSyDAhG3NDoOZO8o-y7VN_7FxOv_sgDKz19c",
+        authDomain: "sumberrejekitech-bb224.firebaseapp.com",
+        projectId: "sumberrejekitech-bb224",
+        storageBucket: "sumberrejekitech-bb224.firebasestorage.app",
+        messagingSenderId: "792377789058",
+        appId: "1:792377789058:web:e927b8d2de1b7dd46bc29b",
+        measurementId: "G-R1LX2Z88HG",
+        appCheckSiteKey: "",
+      };
+      const q = (id) => document.getElementById(id);
+      const keys = Object.keys(defaults);
+      for (const name of keys) {
+        const label = document.createElement("label");
+        label.textContent =
+          name +
+          (name === "appCheckSiteKey"
+            ? " · Site key publik reCAPTCHA Enterprise"
+            : "");
+        const el = document.createElement("input");
+        el.name = name;
+        el.id = name;
+        el.required = true;
+        el.minLength = 4;
+        el.value = defaults[name];
+        label.append(el);
+        q("configBox").append(label);
+      }
+      function download(name, text) {
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(
+          new Blob([text], { type: "text/plain;charset=utf-8" }),
+        );
+        a.download = name;
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+      }
+      q("settings").onsubmit = (e) => {
+        e.preventDefault();
+        const values = Object.fromEntries(
+          keys.map((k) => [k, q(k).value.trim()]),
+        );
+        if (values.appCheckSiteKey === values.apiKey) {
+          q("confStatus").textContent =
+            "Gunakan site key reCAPTCHA Enterprise pada kolom terakhir.";
+          return;
+        }
+        if (
+          !keys.every((k) => /^[\w.:-]{4,250}$/.test(values[k])) ||
+          !values.authDomain.includes(".") ||
+          !/^\d+$/.test(values.messagingSenderId) ||
+          !values.appId.includes(":web:")
+        ) {
+          q("confStatus").textContent =
+            "Periksa nilai. Gunakan Config aplikasi Web, nama domain tanpa https dan ID pengirim berupa angka.";
+          return;
+        }
+        download("srt-firebase.json", JSON.stringify(values, null, 2) + "\n");
+        q("confStatus").textContent =
+          "Simpan sebagai public/srt-firebase.json di proyek.";
+      };
+      function generate() {
+        const owner = q("uid").value.trim();
+        if (!/^[A-Za-z0-9_-]{10,128}$/.test(owner)) {
+          q("rulesView").value = "";
+          q("ruleStatus").textContent =
+            "Periksa UID pemilik di Authentication → Users.";
+          return;
+        }
+        const result = rules.replace("GANTI_DENGAN_UID_PEMILIK", owner);
+        q("rulesView").value = result;
+        q("ruleStatus").textContent =
+          "Pastikan UID benar, lalu terbitkan aturan melalui konsol Firebase.";
+        return result;
+      }
+      generate();
+      q("uid").oninput = generate;
+      q("rulesDownload").onclick = () => {
+        const out = generate();
+        if (out) download("firestore.rules", out);
+      };
+      q("rulesCopy").onclick = async () => {
+        const out = generate();
+        if (!out) return;
+        try {
+          await navigator.clipboard.writeText(out);
+          q("ruleStatus").textContent =
+            "Aturan disalin. Tempel ke Firestore Database → Rules.";
+        } catch {
+          q("rulesView").parentElement.open = true;
+          q("rulesView").select();
+          q("ruleStatus").textContent = "Tekan Ctrl+C untuk menyalin aturan.";
+        }
+      };
+    </script>
+  </body>
+</html>

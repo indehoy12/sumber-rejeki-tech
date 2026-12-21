@@ -2,7 +2,6 @@ import { SOCIAL } from './social';
 
 // Data kontak dibaca dari environment (.env / Build variables Cloudflare).
 // Nilai setelah "||" adalah cadangan jika variabel tidak terisi.
-// Semua nilai ini bersifat publik (tampil di situs / access key Web3Forms bersifat public).
 
 
 const waNumber = (import.meta.env.VITE_WHATSAPP_NUMBER || '6285931418013').replace(/\D/g, '');
@@ -22,10 +21,8 @@ export const SITE = {
   whatsapp: waNumber,
   phoneDisplay: formatPhone(waNumber),
   social: SOCIAL,
-  web3formsKey: import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || '',
 };
 
-export const formServiceConfigured = Boolean(SITE.web3formsKey);
 
 export const waLink = (text) =>
   `https://wa.me/${SITE.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`;

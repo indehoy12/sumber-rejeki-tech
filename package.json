@@ -5,6 +5,8 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "latihan": "npm run demos && vite --mode latihan --host 127.0.0.1 --open /admin",
+    "test": "node --test tests/model.test.mjs",
     "lihat": "node scripts/lihat.mjs",
     "build": "vite build && node scripts/prerender.mjs",
     "lint": "eslint .",

@@ -1,3 +1,4 @@
+import edits from './publik.json' with {type:'json'}
 import { productsData } from './products.js'
 export const groupInfo = {
   website: [
@@ -530,6 +531,11 @@ export const websites = [
   demo: '/coba/website/' + slug,
 }))
 export const inventory = [...websites, ...systems, ...games]
+for(const p of inventory){
+  const edit=edits[p.slug]
+  if(!edit)continue
+  for(const k of ['name','desc','image','category','featured','disabled','highlights']) if(edit[k])p[k]=edit[k]
+}
 export const detail = (p) => '/' + p.group + '/' + p.slug
 export const lookup = (slug) => inventory.find((p) => p.slug === slug)
 

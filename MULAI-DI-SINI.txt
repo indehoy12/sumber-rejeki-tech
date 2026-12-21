@@ -1,56 +1,51 @@
 SUMBER REJEKI TECH
-Website utama • Panduan singkat
+Website utama + 15 modul admin · Firebase Spark
 
-ZIP ini sudah lengkap. Ekstrak sekali ke folder baru. Buka folder
-sumber-rejeki-tech yang berisi package.json di VS Code.
+1. EKSTRAK DAN BUKA PANDUAN
+   Ekstrak sekali. Buka folder sumber-rejeki-tech di VS Code.
+   Klik dua kali SETUP-FIREBASE.html di File Explorer. Buka dengan Chrome.
+   Gunakan panduan dari folder proyek, jangan unggah panduan sebagai halaman publik.
+   File ini bisa membuat srt-firebase.json dan firestore.rules secara lokal.
 
-1. SAYA INGIN MELIHAT WEBSITE
-   Gunakan Node.js 24. Di VS Code pilih Terminal > New Terminal.
-   Jalankan perintah berikut.
-
-   npm run lihat
-
-   Buka alamat yang muncul, biasanya http://127.0.0.1:4173/
-   Tekan Ctrl+C untuk berhenti. Perintah ini membaca dist secara lokal.
-   Kamu tidak perlu menjalankan npm ci untuk melihat versi yang disertakan.
-   Jika PowerShell memblokir npm.ps1, gunakan npm.cmd run lihat.
-
-2. SAYA INGIN MEMPERBARUI WEBSITE ONLINE
-   Simpan cadangan rilis aktif dahulu. Gunakan pratinjau di hosting.
-   Pada hosting statis dengan unggahan manual, unggah hanya ISI folder
-   dist. Pastikan index.html, assets, games dan demo ada di tingkat teratas.
-   Jangan unggah ZIP lengkap atau seluruh folder sumber sebagai situs publik.
-   Untuk alur Git atau Workers yang sudah berjalan, ikuti README.md dan
-   pertahankan konfigurasi domain serta variabel publik proyek sebelumnya.
-
-3. SAYA INGIN MENGEDIT WEBSITE
-   Gunakan internet untuk memasang dependensi. Dari folder yang sama,
-   jalankan satu per satu.
+2. COBA TANPA DATA ASLI
+   Gunakan Node.js 24 dan buka Terminal > New Terminal.
+   Jalankan satu per satu dari folder package.json.
 
    npm ci
-   npm run dev
+   npm run latihan
 
-   Ubah sumber di src, public atau modules. Jangan mengedit dist langsung.
-   Setelah selesai, tekan Ctrl+C. Jalankan perintah berikut satu per satu.
+   Buka alamat 127.0.0.1 yang dicetak terminal, lalu /admin. Klik Buka latihan.
+   Buka /contact di tab lain pada alamat dan port yang sama.
+   Pilih Formulir website dan kirim data fiktif. Periksa Konsultasi di admin.
+   Mode latihan memakai browser saja, terpisah dari Firebase dan tidak tersedia
+   dalam build produksi. Gunakan Ctrl+C untuk menghentikan server.
 
+3. AKTIFKAN FIREBASE
+   Ikuti urutan 01–08 di SETUP-FIREBASE.html. Jangan aktifkan billing.
+   Pakai proyek Spark khusus SRT, Google Login, Firestore Standard (default)
+   dan App Check. Tempel UID pemilik pada rules, lalu Publish di konsol.
+   Push kode website tidak otomatis menerbitkan aturan Firestore.
+   Sebelum konfigurasi diisi, admin produksi terkunci dan kontak memakai
+   WhatsApp. Koneksi lama ke Web3Forms tidak digunakan lagi.
+
+4. PERIKSA VERSI TAYANG
+   npm test
    npm run lint
    npm run build
    npm run verify
    npm run lihat
 
-   Unggah isi dist yang baru setelah hasilnya diperiksa.
+   npm run lihat juga bisa dijalankan langsung setelah ekstrak dengan Node.js,
+   tanpa npm ci. Perintah ini hanya menyajikan dist. Untuk uji Firebase gunakan
+   domain HTTPS yang terdaftar di Auth dan App Check.
 
-APA YANG BERUBAH
-• Galeri berisi 34 produk utama dan 4 jasa website sesuai kebutuhan.
-• Enam paket di /paket terhubung dengan formulir dan draf WhatsApp.
-• E-Certificate sudah dikeluarkan. Tautan lama diarahkan ke Event & Wedding.
-• Semua game, watermark, materi demo dan empat pengaturan kontak publik
-  dari proyek sebelumnya dipertahankan. Tidak ada daftar harga layanan SRT.
+5. PUBLIKASI
+   Simpan cadangan proyek lama dan riwayat Git. Gunakan pratinjau Cloudflare
+   sebelum mengganti versi aktif. Pakai integrasi Git yang sudah ada atau
+   unggah hanya isi dist pada hosting statis. Jangan unggah ZIP ini ke root
+   situs publik. Jangan masukkan data klien, cadangan privat, atau kredensial
+   ke dalam repo. Jika memakai Git, pertahankan .git milik proyek lamamu.
 
-SEBELUM TAYANG
-Periksa navigasi dan tombol konsultasi di /paket, galeri di /portfolio,
-serta /contact. Pastikan penerimanya benar. Coba permainan di HP dan
-kamera photobooth melalui HTTPS. Uji formulir dengan data milikmu sendiri.
-Simpan sumber dan berkas pribadi di luar folder hosting.
+PANDUAN-ADMIN.md menjelaskan semua modul dan migrasi dari aplikasi privat.
+README.md memuat panduan website, demo, dan prosedur pengujian.
 
-Panduan lengkap dan penjelasan lokasi file ada di README.md.

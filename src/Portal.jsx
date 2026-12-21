@@ -198,7 +198,8 @@ const num = (n) => String(n).padStart(2, '0')
 function Showcase({ list }) {
   const en = useWords()
   const [start, swipe] = useState(null)
-  const slides = showcase
+  const custom = list.filter(p=>p.featured)
+  const slides = custom.length?custom.map(p=>({item:p,photo:p.slug,image:cover(p),title:title(p,en),sub:en?p.en:p.desc})):showcase
     .map(([slug, photo, idTitle, enTitle, idSub, enSub]) => ({
       item: list.find((p) => p.slug === slug),
       photo,
@@ -239,12 +240,12 @@ function Showcase({ list }) {
         swipe(null)
       }}
     >
-      {slides.map(({ photo }, position) => (
+      {slides.map(({ photo, image }, position) => (
         <Picture
           key={photo}
           className={'spotImg ' + photo + (position === i ? ' current' : '')}
           fetchPriority={position === 0 ? 'high' : 'low'}
-          src={'/studio/' + photo + '.webp'}
+          src={image||'/studio/' + photo + '.webp'}
           alt=""
         />
       ))}
@@ -314,7 +315,7 @@ function Callout() {
 }
 export function Home() {
   const en = useWords(),
-    list = inventory
+    list = inventory.filter(p=>!p.disabled)
   const blurbs = en
     ? [
         'Company profiles, online shops, booking tools and custom software.',
@@ -474,7 +475,7 @@ function Card({ p }) {
 }
 export function Catalog({ group }) {
   const en = useWords(),
-    list = inventory.filter((x) => x.group === group)
+    list = inventory.filter((x) => x.group === group && !x.disabled)
   return (
     <>
       <Seo title={label(group, en)} description={groupInfo[group][en ? 5 : 2]} />
@@ -487,7 +488,7 @@ export function Catalog({ group }) {
           <p>{groupInfo[group][en ? 5 : 2]}</p>
         </div>
       </section>
-      {group==='website'&&<p className="wrap srtHint">{en?'Eight core options and four tailored services.':'Delapan pilihan utama dan empat layanan sesuai kebutuhan.'} <Link to="/paket">{en?'Explore bundles':'Lihat paket layanan'}</Link></p>}
+      {group==='website'&&list.length===12&&<p className="wrap srtHint">{en?'Eight core options and four tailored services.':'Delapan pilihan utama dan empat layanan sesuai kebutuhan.'} <Link to="/paket">{en?'Explore bundles':'Lihat paket layanan'}</Link></p>}
       <Collection list={list} group={group} />
       {group === 'games' && <ModeList />}
       <Callout />
@@ -509,7 +510,7 @@ export function Gallery() {
           <p>
             {en
               ? 'Sample content only. Please use fictional data. Many demos are in Indonesian.'
-              : '34 produk utama dan 4 layanan sesuai kebutuhan. Pakai data fiktif. Transaksi, hadiah, dan angka pada demo hanya simulasi.'}
+              : list.filter(p=>!p.custom).length+' produk utama dan '+list.filter(p=>p.custom).length+' layanan sesuai kebutuhan. Pakai data fiktif. Transaksi, hadiah, dan angka pada demo hanya simulasi.'}
           </p>
         </div>
       </section>
@@ -694,7 +695,7 @@ function ModeList({ p, mode, choose }) {
 export function Product({ group }) {
   const { slug } = useParams(),
     en = useWords(),
-    list = inventory
+    list = inventory.filter(p=>!p.disabled)
   const [media, pick] = useState(group === 'games' ? 1 : 0),
     [mode, choose] = useState('free')
   const p = list.find((x) => x.slug === slug && x.group === group)
@@ -743,6 +744,7 @@ export function Product({ group }) {
                   : ' · Simulasi fitur'}
           </span>
           <h1>{title(p, en)}</h1>
+          {!en && p.highlights && <p style={{whiteSpace:'pre-line'}}>{p.highlights}</p>}
           {p.custom && <p className="srtCustom">{en ? 'By request. This demo illustrates a possible project. We confirm feasibility, features and timing during consultation.' : 'Sesuai kebutuhan. Demo ini menunjukkan contoh alur. Ketersediaan, fitur dan waktu pengerjaan dikonfirmasi saat konsultasi.'}</p>}
           <p>{en ? p.en : p.desc}</p>
           {game && (
